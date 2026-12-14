@@ -132,8 +132,10 @@ def rev(n, q):
     p = PAGES[n]
     return ('<li class="rv" id="revision-%d"><p class="rv-q"><span class="qn">%d</span> %s</p>'
             '<p class="rv-p">Réponse dans le manuel : <b>page %d</b></p>'
-            '<p><a class="rv-b" href="%s#page=%d" target="_blank" rel="noopener">Afficher la page %d%s</a></p></li>'
-            % (n, n, E(q), p, MANUEL, p, p, EXT))
+            '<p class="rv-bs"><a class="rv-b" href="%s#page=%d" target="_blank" rel="noopener">Afficher la page %d%s</a>'
+            '<button type="button" class="rv-b rv-ici" data-page="%d" aria-expanded="false" hidden>Afficher ici</button></p>'
+            '<div class="rv-vue" hidden></div></li>'
+            % (n, n, E(q), p, MANUEL, p, p, EXT, p))
 
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
