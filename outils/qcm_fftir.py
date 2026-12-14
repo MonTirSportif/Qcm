@@ -89,7 +89,11 @@ Q = [
   "On déplace la hausse du côté où l’on veut déplacer les impacts."),
 ]
 
-E = html.escape
+def E(t):
+    """Échappe le texte et met une espace insécable avant ? ! : ; (typographie française)."""
+    return re.sub(r' ([?!:;])', '\u00a0\\1', html.escape(t))
+
+
 
 
 K = 0x5A3C
@@ -115,6 +119,23 @@ def code(n, rep):
 sec = '\n'.join(bloc(n, q, r, x) for n, p, q, r, x in Q if p == 's')
 tec = '\n'.join(bloc(n, q, r, x) for n, p, q, r, x in Q if p == 't')
 
+# Page du Manuel de tir sportif (numéros imprimés) où se trouve la réponse de chaque question.
+MANUEL = 'https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf'
+PAGES = {1: 6, 2: 6, 3: 6, 4: 6, 5: 6, 6: 6, 7: 6, 8: 6, 9: 7, 10: 7, 11: 7, 12: 7, 13: 7, 14: 7, 15: 7,
+         16: 44, 17: 44, 18: 40, 19: 41, 20: 42, 21: 8, 22: 4}
+OUVERTES = [(21, "Pourquoi avez-vous choisi le tir sportif ?"),
+            (22, "Sur quels principes reposent l’éthique de la FFTir et du tir sportif ?")]
+EXT = ('<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span>')
+
+
+def rev(n, q):
+    p = PAGES[n]
+    return ('<li class="rv" id="revision-%d"><p class="rv-q"><span class="qn">%d</span> %s</p>'
+            '<p class="rv-p">Réponse dans le manuel : <b>page %d</b></p>'
+            '<p><a class="rv-b" href="%s#page=%d" target="_blank" rel="noopener">Afficher la page %d%s</a></p></li>'
+            % (n, n, E(q), p, MANUEL, p, p, EXT))
+
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 modele = open(os.path.join(ROOT, 'outils', 'qcm-fftir.modele.html'), encoding='utf-8').read()
 cle = '.'.join(code(n, r) for n, p, q, r, x in Q)
@@ -122,3 +143,12 @@ page = modele.replace('<!--SECURITE-->', sec).replace('<!--TECHNIQUE-->', tec).r
 assert '<!--' not in re.sub(r'<!--\s*(sol|grue)[^>]*-->', '', page)
 open(os.path.join(ROOT, 'qcm-fftir.html'), 'w', encoding='utf-8').write(page)
 print('qcm-fftir.html :', len(Q), 'questions')
+
+# --- sous-page Révision : la page du manuel de chaque question, sans les réponses
+rs = '\n'.join(rev(n, q) for n, p, q, r, x in Q if p == 's')
+rt = '\n'.join(rev(n, q) for n, p, q, r, x in Q if p == 't')
+ro = '\n'.join(rev(n, q) for n, q in OUVERTES)
+m2 = open(os.path.join(ROOT, 'outils', 'qcm-fftir-revision.modele.html'), encoding='utf-8').read()
+p2 = m2.replace('<!--SECURITE-->', rs).replace('<!--TECHNIQUE-->', rt).replace('<!--OUVERTES-->', ro)
+open(os.path.join(ROOT, 'qcm-fftir-revision.html'), 'w', encoding='utf-8').write(p2)
+print('qcm-fftir-revision.html :', len(Q) + len(OUVERTES), 'questions')

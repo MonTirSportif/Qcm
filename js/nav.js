@@ -21,6 +21,7 @@
   var T = {
     'index.html': ['Accueil', null],
     'qcm-fftir.html': ['QCM FFTir', 'index.html'],
+    'qcm-fftir-revision.html': ['Révision', 'qcm-fftir.html'],
     'a-propos.html': ['À propos', 'index.html']
   };
   window.MTS_T = T; window.MTS_KEY = key; window.MTS_BASE = base;
