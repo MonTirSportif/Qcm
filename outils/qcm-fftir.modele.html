@@ -53,6 +53,7 @@
 .qcm-score{font-size:1.2rem}
 .enc-att{border-left:6px solid #8C5300;background:var(--bg2,#F4F5F7);border-radius:8px;padding:.7rem 1rem;margin:1rem 0;max-width:760px}
 .enc-att .enc-t{font-weight:700;color:#8C5300;display:flex;align-items:center;gap:.4rem;margin:0 0 .3rem}
+.enc-man{border-left:6px solid var(--acc);background:var(--bg2,#F4F5F7);border-radius:8px;padding:.7rem 1rem;margin:1rem 0;max-width:760px}.enc-man .enc-t{font-weight:700;color:var(--acc);margin:0 0 .3rem}
 .enc-att .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
 @media (prefers-color-scheme:dark){.qcm-res.ok{border-color:#4CAF6A}.qcm-res.ko{border-color:#E5736B}.enc-att{border-left-color:#E0A040}.enc-att .enc-t{color:#E0A040}}
 @media print{.qcm-btns,.qcm-res{display:none!important}}
@@ -71,7 +72,8 @@
 
 <section id="comment-ca-marche" class="first"><div class="kicker">Avant de commencer</div><h2>Comment ça marche</h2>
 <p>Le questionnaire se passe au club, sur papier. Une fois réussi, il est noté dans votre carnet de tir. Ici, vous pouvez vous entraîner autant de fois que vous le voulez.</p>
-<ul class="check"><li>Une question peut avoir <b>une ou plusieurs bonnes réponses</b> : lisez toutes les propositions avant de cocher.</li><li>Une question est juste quand vous avez coché toutes les bonnes réponses, et seulement elles.</li><li>Cliquez sur « Voir mon score » à la fin. Seul le score s’affiche : les bonnes réponses ne sont pas données, pour que vous puissiez recommencer jusqu’à tout réussir.</li></ul>
+<ul class="check"><li>Une question peut avoir <b>une ou plusieurs bonnes réponses</b> : lisez toutes les propositions avant de cocher.</li><li>Une question est juste quand vous avez coché toutes les bonnes réponses, et seulement elles.</li><li>Cliquez sur « Voir mon score » à la fin. Seul le score s’affiche : les bonnes réponses ne sont pas données.</li></ul>
+<div class="enc-man" role="note"><p class="enc-t">📖 Les bonnes réponses sont dans le manuel</p><p>Toutes les réponses se trouvent dans le <a href="https://www.fftir.org/manuel-tir-sportif/">Manuel de tir sportif de la FFTir<span aria-hidden="true"> ↗</span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"> (site externe)</span></a>. Lisez-le, cherchez-y les réponses aux questions qui vous posent problème, puis refaites le QCM : c’est la meilleure façon de retenir les règles de sécurité.</p></div>
 <div class="enc-att" role="note"><p class="enc-t"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Attention</p>
 <p>Ce QCM ne remplace pas l’apprentissage au club. Au stand, quatre réflexes ne se discutent pas : une arme est toujours considérée comme chargée ; le canon reste dirigé vers les cibles ; on ne vise jamais personne, même avec une arme vide ; on ne touche plus aucune arme quand quelqu’un est devant la ligne de tir.</p></div></section>
 
@@ -107,7 +109,7 @@
 <script src="js/nav.js?v=20261214qcm2" defer></script>
 <script src="js/search.js?v=20261214qcm" data-base=""></script>
 <script src="js/listen.js"></script>
-<script src="js/qcm.js?v=2" defer></script>
+<script src="js/qcm.js?v=3" defer></script>
 <script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var t=document.getElementById(h);if(!t)return;if(t.tagName==="SECTION"){var m=t.querySelector(":scope>details.sec-more");if(m)m.open=true;}var d=t.closest("details");while(d){d.open=true;d=d.parentElement&&d.parentElement.closest("details");}if(t.tagName!=="SECTION")setTimeout(function(){t.scrollIntoView();},0);}window.addEventListener("hashchange",o);if(document.readyState!=="loading")o();else document.addEventListener("DOMContentLoaded",o);})();</script>
 </body>
 </html>

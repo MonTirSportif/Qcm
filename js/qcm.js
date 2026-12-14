@@ -28,7 +28,8 @@
       '<p class="qcm-score"><b>Sécurité : ' + sc.s[0] + ' / ' + sc.s[1] + '</b> · Technique : ' + sc.t[0] + ' / ' + sc.t[1] + '</p>' +
       '<p>' + (ok
         ? '✓ Réussi : il faut au moins ' + seuil + ' bonnes réponses de sécurité sur ' + sc.s[1] + '.'
-        : '✗ Pas encore : il faut au moins ' + seuil + ' bonnes réponses de sécurité sur ' + sc.s[1] + '. Relisez vos réponses et modifiez-les, puis recalculez votre score.') + '</p>' +
+        : '✗ Pas encore : il faut au moins ' + seuil + ' bonnes réponses de sécurité sur ' + sc.s[1] + '.') + '</p>' +
+      '<p>Les bonnes réponses sont dans le <a href="https://www.fftir.org/manuel-tir-sportif/">Manuel de tir sportif de la FFTir<span aria-hidden="true"> ↗</span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"> (site externe)</span></a> : ' + (ok && sc.s[0] + sc.t[0] < sc.s[1] + sc.t[1] ? 'cherchez-y celles qui vous manquent encore' : ok ? 'relisez-le de temps en temps pour garder les bons réflexes' : 'lisez-le, cherchez-y les réponses, puis modifiez les vôtres et recalculez votre score') + '.</p>' +
       (vides ? '<p>' + vides + ' question' + (vides > 1 ? 's' : '') + ' sans réponse.</p>' : '');
     res.setAttribute('tabindex', '-1');
     res.focus();
