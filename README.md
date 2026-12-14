@@ -11,6 +11,7 @@ feuille commune `https://pistol.montirsportif.com/css/mts-commun.css` chargée e
 `js/share.js`, `js/listen.js`), application installable (`sw.js`, `manifest.webmanifest`).
 
 - Pages : `index.html` (un seul visuel « en construction », dessiné en SVG dans la page),
+  `qcm-fftir.html` (le QCM de sécurité de la FFTir, corrigé : questions dans `outils/qcm_fftir.py`, page fabriquée à partir de `outils/qcm-fftir.modele.html` par `python3 outils/qcm_fftir.py` ; correction et score par `js/qcm.js`),
   `a-propos.html` (avec le tableau de l’activité des sites, obligatoire dès la création), `404.html`, `offline.html`.
 - Couleur du site : bleu ciel — identité #0284C7, textes et liens #0369A1, mode sombre #38BDF8 (définie dans `pistol/css/mts-commun.css`).
 - Feuille de style, scripts, polices, logo et pictos des autres sites : repris du site juge (scripts adaptés : `js/nav.js` liste `T` et sélecteur de site, `js/search.js` `SELF`, `js/share.js`).

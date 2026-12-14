@@ -1,0 +1,118 @@
+"""Fabrique qcm-fftir.html (QCM de sécurité de la FFTir, version d'entraînement).
+Les questions et leurs corrections sont dans la liste Q ci-dessous : on modifie ici, puis on relance
+    python3 outils/qcm_fftir.py
+La page reste lisible sans JavaScript (chaque réponse est dans un volet « Voir la réponse ») ;
+js/qcm.js ajoute la correction et le score."""
+import html, os, re
+
+# (numéro, partie, question, [(réponse, bonne ?)], explication)
+Q = [
+ (1, 's', "Pour aller de chez vous au stand, comment transportez-vous votre arme ?", [
+   ("Vide de toute munition", True), ("Dans un étui de ceinture (holster)", False),
+   ("Démontée : une pièce de sécurité est retirée", True), ("Portée sur vous", False),
+   ("Dans une mallette ou une housse", True), ("Chargée", False),
+   ("Munie d’un dispositif qui empêche de s’en servir tout de suite (verrou de pontet par exemple)", True)],
+  "L’arme voyage vide, rangée dans une mallette ou une housse, et démontée ou verrouillée. Votre licence en cours de validité vous autorise à la transporter ; pour une arme de catégorie B, prenez aussi votre carnet de tir."),
+ (2, 's', "Les munitions peuvent-elles voyager dans la même mallette que l’arme ?", [
+   ("Oui", False), ("Non, dans un contenant à part", True)],
+  "Arme et munitions voyagent séparément."),
+ (3, 's', "En arrivant au stand, que faites-vous ?", [
+   ("Je sors l’arme de sa mallette et je la porte jusqu’au pas de tir", False),
+   ("J’apporte la mallette au pas de tir et je n’en sors l’arme qu’à cet endroit", True)],
+  "L’arme ne sort de sa mallette qu’au pas de tir. Vous la mettez alors en sécurité et la posez sur la table, canon vers les cibles."),
+ (4, 's', "Mettre une arme en sécurité, c’est :", [
+   ("Démonter la culasse ou le barillet", False), ("Retirer le chargeur et les munitions", True),
+   ("Ouvrir la culasse, ou basculer le barillet une fois vidé", True),
+   ("Vérifier de l’œil et du doigt qu’il ne reste aucune munition", True),
+   ("Placer un drapeau de sécurité dans la chambre", True)],
+  "On vide l’arme, on ouvre et on maintient ouverte la culasse (ou le barillet), on vérifie de l’œil et du doigt, puis on place le drapeau de sécurité. Ne comptez jamais sur les seules sûretés mécaniques."),
+ (5, 's', "Qu’appelle-t-on une arme approvisionnée ?", [
+   ("Une arme qui contient au moins une munition", True), ("Une arme dont la culasse est fermée", False),
+   ("Une arme dont le chien est armé", False)],
+  "Une arme approvisionnée contient une ou plusieurs munitions, sans être forcément prête à tirer."),
+ (6, 's', "Qu’appelle-t-on une arme prête à tirer ?", [
+   ("Une arme approvisionnée", False), ("Une arme dont la culasse est fermée", False),
+   ("Une arme dont le moindre appui sur la queue de détente fait partir le coup", True)],
+  "Prête à tirer : toute action sur la queue de détente fait partir le coup."),
+ (7, 's', "Faut-il toujours considérer une arme comme chargée ?", [("Oui", True), ("Non", False)],
+  "Toujours. Tant que vous n’avez pas vérifié vous-même qu’elle est vide, une arme est chargée."),
+ (8, 's', "Un tireur peut-il diriger son arme vers une personne ?", [("Oui", False), ("Non", True)],
+  "Jamais, même vide. C’est un motif d’exclusion."),
+ (9, 's', "Où un tireur peut-il viser à vide, même avec une arme vide ?", [
+   ("Vers une personne", False), ("Dans un endroit prévu pour cela", True),
+   ("Au pas de tir, vers les cibles, quand personne ne se trouve vers les cibles", True),
+   ("En dehors des stands", False)],
+  "Les visées à vide se font au pas de tir, vers les cibles, quand personne n’est devant. En compétition, l’arbitre peut prévoir un endroit à part."),
+ (10, 's', "Vous faites une pause, assis derrière le pas de tir ; votre arme est chargée. Que faites-vous ?", [
+   ("Je la mets en sécurité", True), ("Je la démonte", False), ("Je la laisse chargée sur la table de tir", False)],
+  "Pour toute pause en dehors du poste, l’arme est mise en sécurité et posée sur la table, canon vers les cibles, avec son drapeau."),
+ (11, 's', "D’autres tireurs sont partis aux cibles. Qu’avez-vous le droit de faire au pas de tir ?", [
+   ("Régler mon arme", False), ("Laisser le chargeur en place", False), ("Manipuler mon arme", False),
+   ("Ne pas toucher mon arme", True)],
+  "Les armes sont mises en sécurité avant que quelqu’un aille aux cibles. Ensuite, personne ne touche une arme tant que quelqu’un est devant la ligne de tir."),
+ (12, 's', "Le port de lunettes de protection est :", [
+   ("Obligatoire dans toutes les disciplines", False), ("Recommandé dans toutes les disciplines", True),
+   ("Obligatoire dans certaines disciplines", True)],
+  "Les lunettes sont fortement recommandées partout et obligatoires dans certaines disciplines, comme les armes anciennes ou le tir sportif de vitesse. Aux armes à feu, le casque antibruit est obligatoire."),
+ (13, 's', "Votre arme chargée a un incident de tir. Que pouvez-vous faire ?", [
+   ("Appeler un responsable du club sans quitter mon poste de tir", True),
+   ("La réparer dans le stand, derrière le pas de tir", False), ("La mettre en sécurité", True),
+   ("La remettre en état au pas de tir, canon vers les cibles ou la butte de tir", True)],
+  "Levez la main libre, gardez le canon vers les cibles et appelez un responsable. Tout se fait au poste de tir, canon vers les cibles, jamais derrière le pas de tir."),
+ (14, 's', "À la maison, comment rangez-vous une arme soumise à autorisation (catégorie B) ?", [
+   ("Dans un coffre-fort, une armoire forte ou une pièce forte", True),
+   ("Dans une mallette fermée à clé", False),
+   ("Ses munitions dans le même coffre-fort, la même armoire forte ou la même pièce forte", True)],
+  "L’arme mise en sécurité, ses éléments et ses munitions sont rangés dans un coffre-fort, une armoire forte ou une pièce forte."),
+ (15, 's', "Et une arme soumise à déclaration ou à enregistrement (catégorie C) ? Trois réponses sont bonnes.", [
+   ("Dans une mallette fermée à clé", False), ("Dans un coffre-fort ou une armoire forte", True),
+   ("En retirant une pièce essentielle, qui la rend inutilisable", True),
+   ("Avec un dispositif qui empêche de l’emporter", True)],
+  "Coffre-fort ou armoire forte, pièce essentielle retirée et rangée à part, ou dispositif qui empêche de l’emporter. Les munitions sont rangées à part, hors d’accès libre."),
+ (16, 't', "En quoi consiste le lâcher ?", [
+   ("Appuyer sur la queue de détente jusqu’au départ du coup", True), ("Poser son arme sur la table de tir", False)],
+  "Le lâcher est l’action du doigt sur la queue de détente, qui fait partir le coup."),
+ (17, 't', "Que peut provoquer un mauvais lâcher ?", [
+   ("Enrayer l’arme", False), ("Faire bouger l’arme au départ du coup", True),
+   ("Manquer le point visé", True)],
+  "Un « coup de doigt » déplace l’arme au moment du départ : le projectile n’arrive pas là où vous visiez."),
+ (18, 't', "Quels éléments alignez-vous pour bien viser ?", [
+   ("Le guidon", True), ("L’œil", True), ("Le cran de mire", True), ("La cible", True)],
+  "Viser, c’est aligner l’œil, les organes de visée (cran de mire et guidon) et la cible."),
+ (19, 't', "L’œil ne voit pas net à plusieurs distances en même temps. Que regardez-vous net ?", [
+   ("Le visuel de la cible", False), ("La ligne de mire : le guidon dans le cran de mire", True)],
+  "On regarde net les organes de visée, surtout le guidon. Le visuel paraît un peu flou : c’est normal."),
+ (20, 't', "Pour envoyer vos impacts plus à droite, de quel côté déplacez-vous la hausse ?", [
+   ("À gauche", False), ("À droite", True)],
+  "On déplace la hausse du côté où l’on veut déplacer les impacts."),
+]
+
+E = html.escape
+
+
+def bloc(n, q, rep, expl):
+    ok = [i for i, (_, b) in enumerate(rep) if b]
+    plus = len(ok) > 1
+    lis = []
+    for i, (t, b) in enumerate(rep):
+        rid = 'q%d-%d' % (n, i + 1)
+        lis.append('<li><input type="checkbox" id="%s" name="q%d" value="%d"%s><label for="%s">%s</label></li>'
+                   % (rid, n, i + 1, ' data-ok' if b else '', rid, E(t)))
+    bonnes = ' · '.join(E(rep[i][0]) for i in ok)
+    return ('<fieldset class="qq" id="question-%d" data-q="%d"><legend><span class="qn">%d</span> %s</legend>'
+            '<p class="qh">%s</p><ul class="qr">%s</ul>'
+            '<p class="qv" role="status" aria-live="polite"></p>'
+            '<details class="qx"><summary>Voir la réponse</summary><p><b>%s %s</b></p><p>%s</p></details></fieldset>'
+            % (n, n, n, E(q), 'Plusieurs réponses possibles.' if plus else 'Une seule bonne réponse.',
+               ''.join(lis), 'Bonnes réponses :' if plus else 'Bonne réponse :', bonnes, E(expl)))
+
+
+sec = '\n'.join(bloc(n, q, r, x) for n, p, q, r, x in Q if p == 's')
+tec = '\n'.join(bloc(n, q, r, x) for n, p, q, r, x in Q if p == 't')
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+modele = open(os.path.join(ROOT, 'outils', 'qcm-fftir.modele.html'), encoding='utf-8').read()
+page = modele.replace('<!--SECURITE-->', sec).replace('<!--TECHNIQUE-->', tec)
+assert '<!--' not in re.sub(r'<!--\s*(sol|grue)[^>]*-->', '', page)
+open(os.path.join(ROOT, 'qcm-fftir.html'), 'w', encoding='utf-8').write(page)
+print('qcm-fftir.html :', len(Q), 'questions')
