@@ -1,6 +1,8 @@
 # MonTirSportif – QCM
 
-https://qcm.montirsportif.com/ — les QCM du tir sportif (site en français). **Site en construction.**
+https://qcm.montirsportif.com/ — les QCM du tir sportif. **Site en construction.**
+
+**Site en français uniquement** : pas de version traduite (pas de dossiers /en/, /de/…, pas de liens hreflang ni de choix de langue).
 
 Site statique construit sur le modèle du site Juge (lui-même issu de Pistolet et Handi), selon la
 [page Chartes](https://guide.montirsportif.com/chartes.html) : même feuille de style (`css/site.css`),
