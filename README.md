@@ -18,3 +18,8 @@ feuille commune `https://pistol.montirsportif.com/css/mts-commun.css` chargée e
 - Images propres au site (picto, favicon, icônes d’application, image de partage) : `python3 outils/images.py .`
 - Après l’ajout d’une page : l’ajouter au menu (`<nav id="nav">`), au fil d’Ariane (`js/nav.js`, liste `T`),
   à `sitemap.xml`, à `sw.js` (liste `PRECACHE`, et changer `VERSION`) et à l’index de recherche `js/search-index.js`.
+- Pages ajoutées : `qcm-fftir-papier.html` (feuille vierge à imprimer), `encadrants.html` (faire passer le QCM au club, carnet de tir),
+  `statistiques.html` (page interne, non indexée : questions le plus souvent ratées).
+- Statistiques anonymes : `js/qcm.js` envoie à Google Analytics, au premier calcul du score de chaque visite, un événement par
+  question (`qcm_fftir_q04_faux`, `…_juste`, `…_vide`) et `qcm_fftir_reussi` / `qcm_fftir_echec`. Chaque nuit,
+  `prep/.github/scripts/activite.py` les compte dans `prep/data/qcm.json`, lu par `js/statistiques.js`.

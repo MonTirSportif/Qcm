@@ -165,3 +165,32 @@ a, b = acc.index('<!--REVISION-->') + len('<!--REVISION-->'), acc.index('<!--/RE
 acc = acc[:a] + '\n' + rev_html + '\n' + acc[b:]
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(acc)
 print('index.html : révision de', len(Q) + len(OUVERTES), 'questions')
+
+# --- version papier vierge (qcm-fftir-papier.html), sans les réponses
+def feuille(n, q, rep):
+    plus = sum(1 for _, b in rep if b) > 1
+    deux = ' deux' if len(rep) > 2 and max(len(t) for t, _ in rep) <= 42 else ''
+    lis = ''.join('<li><span class="cb" aria-hidden="true"></span>%s</li>' % E(t) for t, _ in rep)
+    return ('<div class="f-q"><p class="f-qt">%d. %s</p><p class="f-qh">%s</p><ul class="f-o%s">%s</ul></div>'
+            % (n, E(q), 'Plusieurs réponses possibles.' if plus else 'Une seule bonne réponse.', deux, lis))
+
+
+def ouverte(n, q):
+    return ('<div class="f-q"><p class="f-qt">%d. %s</p><div class="f-lignes">%s</div></div>'
+            % (n, E(q), '<span></span>' * 4))
+
+
+m3 = open(os.path.join(ROOT, 'outils', 'qcm-fftir-papier.modele.html'), encoding='utf-8').read()
+p3 = (m3.replace('<!--SECURITE-->', '\n'.join(feuille(n, q, r) for n, p, q, r, x in Q if p == 's'))
+        .replace('<!--TECHNIQUE-->', '\n'.join(feuille(n, q, r) for n, p, q, r, x in Q if p == 't'))
+        .replace('<!--OUVERTES-->', '\n'.join(ouverte(n, q) for n, q in OUVERTES)))
+open(os.path.join(ROOT, 'qcm-fftir-papier.html'), 'w', encoding='utf-8').write(p3)
+print('qcm-fftir-papier.html :', len(Q) + len(OUVERTES), 'questions')
+
+# --- page interne de statistiques (statistiques.html) : textes des questions pour js/statistiques.js
+import json as _json
+m4 = open(os.path.join(ROOT, 'outils', 'statistiques.modele.html'), encoding='utf-8').read()
+qs = [{"n": n, "q": q, "p": PAGES[n], "s": p} for n, p, q, r, x in Q]
+open(os.path.join(ROOT, 'statistiques.html'), 'w', encoding='utf-8').write(
+    m4.replace('/*QUESTIONS*/[]', _json.dumps(qs, ensure_ascii=False)))
+print('statistiques.html :', len(qs), 'questions')
