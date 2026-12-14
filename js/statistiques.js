@@ -19,7 +19,7 @@
     }).sort(function (a, b) { return b.rate - a.rate || a.q.n - b.q.n; });
     liste.innerHTML = lignes.map(function (l) {
       var r = Math.round(100 * l.rate);
-      return '<li><p class="st-q">' + l.q.n + '. ' + esc(l.q.q) + '</p>' +
+      return '<li><p class="st-q"><svg class="pq" aria-hidden="true" focusable="false"><use href="img/pictos-qcm.svg#p-' + l.q.i + '"/></svg>' + l.q.n + '. ' + esc(l.q.q) + '</p>' +
         '<div class="st-bar" role="img" aria-label="' + r + ' % ratées"><i style="width:' + r + '%"></i></div>' +
         '<p class="st-n"><b>' + r + ' % ratées</b> · ' + pl(l.c.faux, 'fausse') + ', ' + l.c.vide + ' sans réponse, ' + pl(l.c.juste, 'juste') + ' · ' +
         (l.q.s === 's' ? 'sécurité' : 'technique') + ' · manuel page ' + l.q.p + '</p></li>';

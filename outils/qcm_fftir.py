@@ -98,6 +98,16 @@ def E(t):
 
 K = 0x5A3C
 
+# Picto de chaque question (img/pictos-qcm.svg) : il illustre le thème, jamais la réponse.
+PICTO = {1: 'mallette', 2: 'munitions', 3: 'stand', 4: 'drapeau', 5: 'cartouche', 6: 'detente', 7: 'attention',
+         8: 'interdit', 9: 'visee', 10: 'pause', 11: 'cibles', 12: 'lunettes', 13: 'incident', 14: 'coffre',
+         15: 'cadenas', 16: 'lacher', 17: 'lacher', 18: 'alignement', 19: 'oeil', 20: 'hausse',
+         21: 'motivation', 22: 'ethique'}
+
+
+def pq(n):
+    return '<svg class="pq" aria-hidden="true" focusable="false"><use href="img/pictos-qcm.svg#p-%s"/></svg>' % PICTO[n]
+
 
 def bloc(n, q, rep, expl):
     plus = sum(1 for _, b in rep if b) > 1
@@ -106,9 +116,9 @@ def bloc(n, q, rep, expl):
         rid = 'q%d-%d' % (n, i + 1)
         lis.append('<li><input type="checkbox" id="%s" name="q%d" value="%d"><label for="%s">%s</label></li>'
                    % (rid, n, i + 1, rid, E(t)))
-    return ('<fieldset class="qq" id="question-%d"><legend><span class="qn">%d</span> %s</legend>'
+    return ('<fieldset class="qq" id="question-%d"><legend>%s<span class="qn">%d</span> %s</legend>'
             '<p class="qh">%s</p><ul class="qr">%s</ul></fieldset>'
-            % (n, n, E(q), 'Plusieurs réponses possibles.' if plus else 'Une seule bonne réponse.', ''.join(lis)))
+            % (n, pq(n), n, E(q), 'Plusieurs réponses possibles.' if plus else 'Une seule bonne réponse.', ''.join(lis)))
 
 
 def code(n, rep):
@@ -130,12 +140,12 @@ EXT = ('<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel ongle
 
 def rev(n, q):
     p = PAGES[n]
-    return ('<li class="rv" id="revision-%d"><p class="rv-q"><span class="qn">%d</span> %s</p>'
+    return ('<li class="rv" id="revision-%d"><p class="rv-q">%s<span class="qn">%d</span> %s</p>'
             '<p class="rv-p">Réponse dans le manuel : <b>page %d</b></p>'
             '<p class="rv-bs"><button type="button" class="rv-b rv-ici" data-page="%d" aria-expanded="false" hidden>Afficher ici</button>'
             '<a class="rv-b" href="%s#page=%d" target="_blank" rel="noopener">Afficher la page %d%s</a></p>'
             '<div class="rv-vue" hidden></div></li>'
-            % (n, n, E(q), p, p, MANUEL, p, p, EXT))
+            % (n, pq(n), n, E(q), p, p, MANUEL, p, p, EXT))
 
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -192,7 +202,7 @@ print('qcm-fftir-papier.html :', len(Q) + len(OUVERTES), 'questions')
 # --- page interne de statistiques (statistiques.html) : textes des questions pour js/statistiques.js
 import json as _json
 m4 = open(os.path.join(ROOT, 'outils', 'statistiques.modele.html'), encoding='utf-8').read()
-qs = [{"n": n, "q": q, "p": PAGES[n], "s": p} for n, p, q, r, x in Q]
+qs = [{"n": n, "q": q, "p": PAGES[n], "s": p, "i": PICTO[n]} for n, p, q, r, x in Q]
 open(os.path.join(ROOT, 'statistiques.html'), 'w', encoding='utf-8').write(
     m4.replace('/*QUESTIONS*/[]', _json.dumps(qs, ensure_ascii=False)))
 print('statistiques.html :', len(qs), 'questions')
