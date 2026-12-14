@@ -1,8 +1,10 @@
 """Fabrique qcm-fftir.html (QCM de sécurité de la FFTir, version d'entraînement).
 Les questions et leurs corrections sont dans la liste Q ci-dessous : on modifie ici, puis on relance
     python3 outils/qcm_fftir.py
-La page reste lisible sans JavaScript (chaque réponse est dans un volet « Voir la réponse ») ;
-js/qcm.js ajoute la correction et le score."""
+La page ne montre jamais les bonnes réponses : seul le score est affiché (js/qcm.js).
+Les bonnes réponses sont codées dans l'attribut data-k du formulaire (une valeur par question,
+masque des cases à cocher, brouillé par la clé K) : elles n'apparaissent pas en clair dans la page.
+Les explications ci-dessous servent de mémo pour l'équipe ; elles ne sont pas publiées."""
 import html, os, re
 
 # (numéro, partie, question, [(réponse, bonne ?)], explication)
@@ -90,21 +92,24 @@ Q = [
 E = html.escape
 
 
+K = 0x5A3C
+
+
 def bloc(n, q, rep, expl):
-    ok = [i for i, (_, b) in enumerate(rep) if b]
-    plus = len(ok) > 1
+    plus = sum(1 for _, b in rep if b) > 1
     lis = []
     for i, (t, b) in enumerate(rep):
         rid = 'q%d-%d' % (n, i + 1)
-        lis.append('<li><input type="checkbox" id="%s" name="q%d" value="%d"%s><label for="%s">%s</label></li>'
-                   % (rid, n, i + 1, ' data-ok' if b else '', rid, E(t)))
-    bonnes = ' · '.join(E(rep[i][0]) for i in ok)
-    return ('<fieldset class="qq" id="question-%d" data-q="%d"><legend><span class="qn">%d</span> %s</legend>'
-            '<p class="qh">%s</p><ul class="qr">%s</ul>'
-            '<p class="qv" role="status" aria-live="polite"></p>'
-            '<details class="qx"><summary>Voir la réponse</summary><p><b>%s %s</b></p><p>%s</p></details></fieldset>'
-            % (n, n, n, E(q), 'Plusieurs réponses possibles.' if plus else 'Une seule bonne réponse.',
-               ''.join(lis), 'Bonnes réponses :' if plus else 'Bonne réponse :', bonnes, E(expl)))
+        lis.append('<li><input type="checkbox" id="%s" name="q%d" value="%d"><label for="%s">%s</label></li>'
+                   % (rid, n, i + 1, rid, E(t)))
+    return ('<fieldset class="qq" id="question-%d"><legend><span class="qn">%d</span> %s</legend>'
+            '<p class="qh">%s</p><ul class="qr">%s</ul></fieldset>'
+            % (n, n, E(q), 'Plusieurs réponses possibles.' if plus else 'Une seule bonne réponse.', ''.join(lis)))
+
+
+def code(n, rep):
+    m = sum(1 << i for i, (_, b) in enumerate(rep) if b)
+    return format(m ^ ((K * n) & 0xFFFF), 'x')
 
 
 sec = '\n'.join(bloc(n, q, r, x) for n, p, q, r, x in Q if p == 's')
@@ -112,7 +117,8 @@ tec = '\n'.join(bloc(n, q, r, x) for n, p, q, r, x in Q if p == 't')
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 modele = open(os.path.join(ROOT, 'outils', 'qcm-fftir.modele.html'), encoding='utf-8').read()
-page = modele.replace('<!--SECURITE-->', sec).replace('<!--TECHNIQUE-->', tec)
+cle = '.'.join(code(n, r) for n, p, q, r, x in Q)
+page = modele.replace('<!--SECURITE-->', sec).replace('<!--TECHNIQUE-->', tec).replace('data-k=""', 'data-k="%s"' % cle)
 assert '<!--' not in re.sub(r'<!--\s*(sol|grue)[^>]*-->', '', page)
 open(os.path.join(ROOT, 'qcm-fftir.html'), 'w', encoding='utf-8').write(page)
 print('qcm-fftir.html :', len(Q), 'questions')
