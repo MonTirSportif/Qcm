@@ -1,13 +1,13 @@
 /* MonTirSportif – site QCM : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-qcm-2026-12-14';
+var VERSION = 'mts-qcm-2026-12-14b';
 var PRECACHE = [
   "./",
   "index.html",
   "a-propos.html",
   "offline.html",
   "img/icones.svg",
-  "css/site.css?v=20261214qcm",
+  "css/site.css?v=20261214qcm2",
   "fonts/barlow-condensed-latin-600-normal.woff2",
   "fonts/barlow-condensed-latin-700-normal.woff2",
   "fonts/inter-latin-400-normal.woff2",

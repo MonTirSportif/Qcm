@@ -506,7 +506,3 @@ header .bar>.logo{min-height:38px}
 @media(max-width:900px){header #nav{display:none!important}}
 @media print{.fav-btn.mts-favc,.mts-fh{display:none!important}.theme-head>.back{margin-top:0!important}.hero>div:first-child::before{display:none}.theme-head>.print-btn{display:none!important}}
 /* fin stabilité au chargement */
-
-/* Couleur du site QCM (bleu ciel). À reporter dans pistol/css/mts-commun.css (partie 6), puis à retirer d'ici :
-   qcm      Bleu ciel      #0284C7   #0369A1     #38BDF8 */
-:root[data-mts-site="qcm"]{--mts-acc:#0284C7;--mts-lien:#0369A1;--mts-sombre:#38BDF8}
