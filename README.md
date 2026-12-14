@@ -1,0 +1,18 @@
+# MonTirSportif – QCM
+
+https://qcm.montirsportif.com/ — les QCM du tir sportif (site en français). **Site en construction.**
+
+Site statique construit sur le modèle du site Juge (lui-même issu de Pistolet et Handi), selon la
+[page Chartes](https://guide.montirsportif.com/chartes.html) : même feuille de style (`css/site.css`),
+feuille commune `https://pistol.montirsportif.com/css/mts-commun.css` chargée en dernier
+(`data-mts-site="qcm"` sur `<html>`), pied de page commun, mêmes scripts (`js/nav.js`, `js/search.js`,
+`js/share.js`, `js/listen.js`), application installable (`sw.js`, `manifest.webmanifest`).
+
+- Pages : `index.html` (un seul visuel « en construction », dessiné en SVG dans la page),
+  `a-propos.html` (avec le tableau de l’activité des sites, obligatoire dès la création), `404.html`, `offline.html`.
+- Couleur du site : bleu ciel — identité #0284C7, textes et liens #0369A1, mode sombre #38BDF8.
+- Feuille de style, scripts, polices, logo et pictos des autres sites : repris du site juge (scripts adaptés : `js/nav.js` liste `T` et sélecteur de site, `js/search.js` `SELF`, `js/share.js`).
+- Images propres au site (picto, favicon, icônes d’application, image de partage) : `python3 outils/images.py .`
+- La couleur `qcm` est provisoirement définie à la fin de `css/site.css` : à reporter dans `pistol/css/mts-commun.css`.
+- Après l’ajout d’une page : l’ajouter au menu (`<nav id="nav">`), au fil d’Ariane (`js/nav.js`, liste `T`),
+  à `sitemap.xml`, à `sw.js` (liste `PRECACHE`, et changer `VERSION`) et à l’index de recherche `js/search-index.js`.
