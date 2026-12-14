@@ -9,8 +9,8 @@
   gtag('js', new Date());
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QCM de tir sportif : site en construction – MonTirSportif</title>
-<meta name="description" content="Le site QCM de MonTirSportif est en construction : bientôt des questionnaires à choix multiples pour réviser et vous tester sur le tir sportif.">
+<title>QCM de sécurité de la FFTir et révision – QCM – MonTirSportif</title>
+<meta name="description" content="Entraînez-vous au QCM de sécurité de la FFTir et révisez-le : pour chaque question, la page du Manuel de tir sportif où chercher la réponse.">
 <link rel="canonical" href="https://qcm.montirsportif.com/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" type="image/png" href="img/favicon-qcm.png">
@@ -22,8 +22,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MonTirSportif">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="QCM de tir sportif : site en construction – MonTirSportif">
-<meta property="og:description" content="Le site QCM de MonTirSportif est en construction : bientôt des questionnaires à choix multiples pour réviser et vous tester sur le tir sportif.">
+<meta property="og:title" content="QCM de sécurité de la FFTir et révision – QCM – MonTirSportif">
+<meta property="og:description" content="Entraînez-vous au QCM de sécurité de la FFTir et révisez-le : pour chaque question, la page du Manuel de tir sportif où chercher la réponse.">
 <meta property="og:url" content="https://qcm.montirsportif.com/">
 <meta property="og:image" content="https://qcm.montirsportif.com/img/partage/index.jpg">
 <meta property="og:image:width" content="1200">
@@ -43,6 +43,17 @@
 @keyframes ch-bal{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
 @media (prefers-reduced-motion:reduce){.ch-crochet{animation:none}}
 @media (forced-colors:active){.ch-t,.ch-a,.ch-g{stroke:CanvasText}.ch-af{fill:CanvasText}.ch-c{fill:Canvas}}
+/* révision */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rv-intro{max-width:760px}
+.rvl{list-style:none;margin:0;padding:0;max-width:760px}
+.rv{border:1px solid var(--line,#d0d4da);border-radius:12px;background:var(--card,#fff);padding:.9rem 1rem;margin:0 0 1rem}
+.rv p{margin:.2rem 0}
+.rv-q{font-weight:700;line-height:1.4}
+.rv .qn{display:inline-block;min-width:1.8em;text-align:center;background:var(--acc);color:#fff;border-radius:6px;padding:0 .35rem;margin-right:.3rem}
+.rv-b{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;border:2px solid var(--acc);border-radius:8px;color:var(--acc);font-weight:700;text-decoration:none}
+.rv-b:hover,.rv-b:focus-visible{background:var(--acc);color:#fff}
+@media print{.rv-b{display:none}}
 .wip{border:1px dashed var(--acc);border-radius:12px;padding:.7rem 1rem;color:var(--mut);background:var(--card);margin:1.2rem max(1rem,calc((100% - 720px)/2)) 0}.wip b{color:var(--acc)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.montirsportif.com/#organisation","name":"MonTirSportif","url":"https://www.montirsportif.com/","logo":"https://pistol.montirsportif.com/img/logo.png"},{"@type":"WebSite","@id":"https://qcm.montirsportif.com/#site","name":"MonTirSportif – QCM","url":"https://qcm.montirsportif.com/","inLanguage":"fr-FR","publisher":{"@id":"https://www.montirsportif.com/#organisation"}}]}</script>
@@ -56,7 +67,8 @@
 <div class="hero"><div><img src="img/picto-qcm.webp" alt="" width="110" height="110" style="display:block;width:110px;height:auto;margin:.2rem 0 .8rem"><div class="kicker">QCM · Tir sportif</div>
 <h1>Les QCM du tir sportif</h1>
 <p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-14">Mis à jour le 14 décembre 2026</time></p>
-<p class="lead">Ce site est en construction. Il rassemblera des questionnaires à choix multiples pour réviser et vous tester sur le tir sportif.</p></div>
+<p class="lead">Entraînez-vous au QCM de sécurité de la FFTir et révisez-le avec le Manuel de tir sportif : pour chaque question, la page du manuel où chercher la réponse. Le site est en construction : d’autres QCM suivront.</p>
+<nav class="somm" aria-label="Sommaire"><p class="somm-t">Sommaire</p><ul><li><a href="#qcm-securite">Le QCM de sécurité de la FFTir</a><span> — 20 questions et votre score</span></li><li><a href="#securite">Réviser la sécurité</a><span> — 15 questions</span></li><li><a href="#technique">Réviser la technique</a><span> — 5 questions</span></li><li><a href="#questions-ouvertes">Les deux questions ouvertes</a><span> — Motivation et éthique</span></li><li><a href="#le-manuel">Le manuel en entier</a><span> — Tout lire</span></li></ul></nav></div>
 <figure class="herologo"><div class="herologo-in"><img src="img/logo.webp" alt="Logo MonTirSportif" width="700" height="449"></div></figure></div>
 
 <figure class="chantier">
@@ -118,8 +130,45 @@
 <figcaption>Le site QCM est en chantier.</figcaption>
 </figure>
 
-<div class="wip" role="note"><b>En construction.</b> Premier QCM en ligne : <a href="qcm-fftir.html">le QCM de sécurité de la FFTir</a>, corrigé et expliqué. Et toujours les <a href="https://www.montirsportif.com/qcm-fftir/">QCM du site historique MonTirSportif.com <span aria-hidden="true">↗</span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">(site externe)</span></a>.</div>
-<p style="text-align:center;margin:1.2rem 0 0"><a class="dop-btn" href="qcm-fftir.html" style="display:inline-block">Faire le QCM de sécurité</a></p>
+<section id="qcm-securite" class="first"><div class="kicker">20 questions</div><h2>Le QCM de sécurité de la FFTir</h2>
+<p>15 questions de sécurité et 5 de technique, comme au club. Seul votre score s’affiche : il faut au moins 13 bonnes réponses de sécurité sur 15.</p>
+<p><a class="dop-btn" href="qcm-fftir.html" style="display:inline-block">Faire le QCM de sécurité</a></p></section>
+<!--REVISION-->
+<section id="securite"><div class="kicker">15 questions</div><h2>Réviser la sécurité</h2>
+<p class="rv-intro">Pour chaque question, voici la page du Manuel de tir sportif de la FFTir où se trouve la réponse. Le bouton ouvre le manuel à cette page : lisez-la, trouvez la réponse, puis <a href="qcm-fftir.html">refaites le QCM</a>.</p>
+<ol class="rvl">
+<li class="rv" id="revision-1"><p class="rv-q"><span class="qn">1</span> Pour aller de chez vous au stand, comment transportez-vous votre arme ?</p><p class="rv-p">Réponse dans le manuel : <b>page 6</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=6" target="_blank" rel="noopener">Afficher la page 6<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-2"><p class="rv-q"><span class="qn">2</span> Les munitions peuvent-elles voyager dans la même mallette que l’arme ?</p><p class="rv-p">Réponse dans le manuel : <b>page 6</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=6" target="_blank" rel="noopener">Afficher la page 6<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-3"><p class="rv-q"><span class="qn">3</span> En arrivant au stand, que faites-vous ?</p><p class="rv-p">Réponse dans le manuel : <b>page 6</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=6" target="_blank" rel="noopener">Afficher la page 6<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-4"><p class="rv-q"><span class="qn">4</span> Mettre une arme en sécurité, c’est :</p><p class="rv-p">Réponse dans le manuel : <b>page 6</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=6" target="_blank" rel="noopener">Afficher la page 6<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-5"><p class="rv-q"><span class="qn">5</span> Qu’appelle-t-on une arme approvisionnée ?</p><p class="rv-p">Réponse dans le manuel : <b>page 6</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=6" target="_blank" rel="noopener">Afficher la page 6<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-6"><p class="rv-q"><span class="qn">6</span> Qu’appelle-t-on une arme prête à tirer ?</p><p class="rv-p">Réponse dans le manuel : <b>page 6</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=6" target="_blank" rel="noopener">Afficher la page 6<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-7"><p class="rv-q"><span class="qn">7</span> Faut-il toujours considérer une arme comme chargée ?</p><p class="rv-p">Réponse dans le manuel : <b>page 6</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=6" target="_blank" rel="noopener">Afficher la page 6<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-8"><p class="rv-q"><span class="qn">8</span> Un tireur peut-il diriger son arme vers une personne ?</p><p class="rv-p">Réponse dans le manuel : <b>page 6</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=6" target="_blank" rel="noopener">Afficher la page 6<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-9"><p class="rv-q"><span class="qn">9</span> Où un tireur peut-il viser à vide, même avec une arme vide ?</p><p class="rv-p">Réponse dans le manuel : <b>page 7</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=7" target="_blank" rel="noopener">Afficher la page 7<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-10"><p class="rv-q"><span class="qn">10</span> Vous faites une pause, assis derrière le pas de tir ; votre arme est chargée. Que faites-vous ?</p><p class="rv-p">Réponse dans le manuel : <b>page 7</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=7" target="_blank" rel="noopener">Afficher la page 7<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-11"><p class="rv-q"><span class="qn">11</span> D’autres tireurs sont partis aux cibles. Qu’avez-vous le droit de faire au pas de tir ?</p><p class="rv-p">Réponse dans le manuel : <b>page 7</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=7" target="_blank" rel="noopener">Afficher la page 7<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-12"><p class="rv-q"><span class="qn">12</span> Le port de lunettes de protection est :</p><p class="rv-p">Réponse dans le manuel : <b>page 7</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=7" target="_blank" rel="noopener">Afficher la page 7<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-13"><p class="rv-q"><span class="qn">13</span> Votre arme chargée a un incident de tir. Que pouvez-vous faire ?</p><p class="rv-p">Réponse dans le manuel : <b>page 7</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=7" target="_blank" rel="noopener">Afficher la page 7<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-14"><p class="rv-q"><span class="qn">14</span> À la maison, comment rangez-vous une arme soumise à autorisation (catégorie B) ?</p><p class="rv-p">Réponse dans le manuel : <b>page 7</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=7" target="_blank" rel="noopener">Afficher la page 7<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-15"><p class="rv-q"><span class="qn">15</span> Et une arme soumise à déclaration ou à enregistrement (catégorie C) ? Trois réponses sont bonnes.</p><p class="rv-p">Réponse dans le manuel : <b>page 7</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=7" target="_blank" rel="noopener">Afficher la page 7<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+</ol></section>
+<section id="technique"><div class="kicker">5 questions</div><h2>Réviser la technique</h2>
+<ol class="rvl">
+<li class="rv" id="revision-16"><p class="rv-q"><span class="qn">16</span> En quoi consiste le lâcher ?</p><p class="rv-p">Réponse dans le manuel : <b>page 44</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=44" target="_blank" rel="noopener">Afficher la page 44<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-17"><p class="rv-q"><span class="qn">17</span> Que peut provoquer un mauvais lâcher ?</p><p class="rv-p">Réponse dans le manuel : <b>page 44</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=44" target="_blank" rel="noopener">Afficher la page 44<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-18"><p class="rv-q"><span class="qn">18</span> Quels éléments alignez-vous pour bien viser ?</p><p class="rv-p">Réponse dans le manuel : <b>page 40</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=40" target="_blank" rel="noopener">Afficher la page 40<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-19"><p class="rv-q"><span class="qn">19</span> L’œil ne voit pas net à plusieurs distances en même temps. Que regardez-vous net ?</p><p class="rv-p">Réponse dans le manuel : <b>page 41</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=41" target="_blank" rel="noopener">Afficher la page 41<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-20"><p class="rv-q"><span class="qn">20</span> Pour envoyer vos impacts plus à droite, de quel côté déplacez-vous la hausse ?</p><p class="rv-p">Réponse dans le manuel : <b>page 42</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=42" target="_blank" rel="noopener">Afficher la page 42<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+</ol></section>
+<section id="questions-ouvertes"><div class="kicker">Motivation et éthique</div><h2>Les deux questions ouvertes</h2>
+<ol class="rvl">
+<li class="rv" id="revision-21"><p class="rv-q"><span class="qn">21</span> Pourquoi avez-vous choisi le tir sportif ?</p><p class="rv-p">Réponse dans le manuel : <b>page 8</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=8" target="_blank" rel="noopener">Afficher la page 8<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+<li class="rv" id="revision-22"><p class="rv-q"><span class="qn">22</span> Sur quels principes reposent l’éthique de la FFTir et du tir sportif ?</p><p class="rv-p">Réponse dans le manuel : <b>page 4</b></p><p><a class="rv-b" href="https://www.fftir.org/wp-content/uploads/2026/04/Manuel-de-tir-sportif-148x210-032026-j-web.pdf#page=4" target="_blank" rel="noopener">Afficher la page 4<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span></a></p></li>
+</ol></section>
+<!--/REVISION-->
+<section id="le-manuel"><div class="kicker">Tout lire</div><h2>Le manuel en entier</h2>
+<p>Le mieux reste de lire tout le <a href="https://www.fftir.org/manuel-tir-sportif/">Manuel de tir sportif de la FFTir<span aria-hidden="true"> ↗</span><span class="vh"> (site externe)</span></a>, puis de <a href="qcm-fftir.html">refaire le QCM</a>.</p></section>
 <p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Haut de page</a></p>
 </main>
 <footer> <img class="footlogo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"> <p><b>MonTirSportif</b> — La passion du tir et du partage. Nous écrire : <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
@@ -129,7 +178,7 @@
 </footer>
 
 <script src="js/share.js?v=20261214qcm"></script>
-<script src="js/nav.js?v=20261214qcm3" defer></script>
+<script src="js/nav.js?v=20261214qcm4" defer></script>
 <script src="js/search.js?v=20261214qcm" data-base=""></script>
 <script src="js/listen.js"></script>
 </body>

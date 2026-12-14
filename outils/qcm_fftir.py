@@ -140,15 +140,28 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 modele = open(os.path.join(ROOT, 'outils', 'qcm-fftir.modele.html'), encoding='utf-8').read()
 cle = '.'.join(code(n, r) for n, p, q, r, x in Q)
 page = modele.replace('<!--SECURITE-->', sec).replace('<!--TECHNIQUE-->', tec).replace('data-k=""', 'data-k="%s"' % cle)
-assert '<!--' not in re.sub(r'<!--\s*(sol|grue)[^>]*-->', '', page)
+assert '<!--SECURITE-->' not in page and '<!--TECHNIQUE-->' not in page
 open(os.path.join(ROOT, 'qcm-fftir.html'), 'w', encoding='utf-8').write(page)
 print('qcm-fftir.html :', len(Q), 'questions')
 
-# --- sous-page Révision : la page du manuel de chaque question, sans les réponses
-rs = '\n'.join(rev(n, q) for n, p, q, r, x in Q if p == 's')
-rt = '\n'.join(rev(n, q) for n, p, q, r, x in Q if p == 't')
-ro = '\n'.join(rev(n, q) for n, q in OUVERTES)
-m2 = open(os.path.join(ROOT, 'outils', 'qcm-fftir-revision.modele.html'), encoding='utf-8').read()
-p2 = m2.replace('<!--SECURITE-->', rs).replace('<!--TECHNIQUE-->', rt).replace('<!--OUVERTES-->', ro)
-open(os.path.join(ROOT, 'qcm-fftir-revision.html'), 'w', encoding='utf-8').write(p2)
-print('qcm-fftir-revision.html :', len(Q) + len(OUVERTES), 'questions')
+# --- révision dans l'accueil (index.html, entre <!--REVISION--> et <!--/REVISION-->), sans les réponses
+INTRO = ('<p class="rv-intro">Pour chaque question, voici la page du Manuel de tir sportif de la FFTir où se trouve '
+         'la réponse. Le bouton ouvre le manuel à cette page : lisez-la, trouvez la réponse, puis '
+         '<a href="qcm-fftir.html">refaites le QCM</a>.</p>')
+
+
+def section(id_, kicker, titre, items, intro=''):
+    return ('<section id="%s"><div class="kicker">%s</div><h2>%s</h2>\n%s<ol class="rvl">\n%s\n</ol></section>'
+            % (id_, kicker, titre, intro + '\n' if intro else '', items))
+
+
+rev_html = '\n'.join([
+    section('securite', '15 questions', 'Réviser la sécurité', '\n'.join(rev(n, q) for n, p, q, r, x in Q if p == 's'), INTRO),
+    section('technique', '5 questions', 'Réviser la technique', '\n'.join(rev(n, q) for n, p, q, r, x in Q if p == 't')),
+    section('questions-ouvertes', 'Motivation et éthique', 'Les deux questions ouvertes', '\n'.join(rev(n, q) for n, q in OUVERTES)),
+])
+acc = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+a, b = acc.index('<!--REVISION-->') + len('<!--REVISION-->'), acc.index('<!--/REVISION-->')
+acc = acc[:a] + '\n' + rev_html + '\n' + acc[b:]
+open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(acc)
+print('index.html : révision de', len(Q) + len(OUVERTES), 'questions')
