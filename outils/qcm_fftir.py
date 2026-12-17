@@ -135,6 +135,8 @@ PAGES = {1: 6, 2: 6, 3: 6, 4: 6, 5: 6, 6: 6, 7: 6, 8: 6, 9: 7, 10: 7, 11: 7, 12:
          16: 44, 17: 44, 18: 40, 19: 41, 20: 42, 21: 8, 22: 4}
 OUVERTES = [(21, "Pourquoi avez-vous choisi le tir sportif ?"),
             (22, "Sur quels principes reposent l’éthique de la FFTir et du tir sportif ?")]
+# Questions qui ont une animation de révision (js/anim-revision.js, objet ANIMS) : numéro → identifiant.
+ANIM = {1: 'q1'}
 EXT = ('<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span>')
 
 
@@ -143,9 +145,11 @@ def rev(n, q):
     return ('<li class="rv" id="revision-%d"><p class="rv-q">%s<span class="qn">%d</span> %s</p>'
             '<p class="rv-p">Réponse dans le manuel : <b>page %d</b></p>'
             '<p class="rv-bs"><button type="button" class="rv-b rv-ici" data-page="%d" aria-expanded="false" hidden>Afficher ici</button>'
-            '<a class="rv-b" href="%s#page=%d" target="_blank" rel="noopener">Afficher la page %d%s</a></p>'
-            '<div class="rv-vue" hidden></div></li>'
-            % (n, pq(n), n, E(q), p, p, MANUEL, p, p, EXT))
+            '<a class="rv-b" href="%s#page=%d" target="_blank" rel="noopener">Afficher la page %d%s</a>%s</p>'
+            '<div class="rv-vue" hidden></div>%s</li>'
+            % (n, pq(n), n, E(q), p, p, MANUEL, p, p, EXT,
+               ('<button type="button" class="rv-b rv-anim" data-anim="%s" aria-expanded="false">▶ Revoir en animation</button>' % ANIM[n]) if n in ANIM else '',
+               '<div class="rv-anim-vue" hidden></div>' if n in ANIM else ''))
 
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
