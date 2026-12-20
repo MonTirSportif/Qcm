@@ -148,7 +148,7 @@ def rev(n, q):
             '<a class="rv-b" href="%s#page=%d" target="_blank" rel="noopener">Afficher la page %d%s</a>%s</p>'
             '<div class="rv-vue" hidden></div>%s</li>'
             % (n, pq(n), n, E(q), p, p, MANUEL, p, p, EXT,
-               ('<button type="button" class="rv-b rv-anim" data-anim="%s" aria-expanded="false">▶ Revoir en animation</button>' % ANIM[n]) if n in ANIM else '',
+               ('<button type="button" class="rv-b rv-anim" data-anim="%s" aria-expanded="false">▶ Comprendre en animation</button>' % ANIM[n]) if n in ANIM else '',
                '<div class="rv-anim-vue" hidden></div>' if n in ANIM else ''))
 
 

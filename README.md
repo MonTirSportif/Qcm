@@ -18,8 +18,8 @@ feuille commune `https://pistol.montirsportif.com/css/mts-commun.css` chargée e
 - Images propres au site (picto, favicon, icônes d’application, image de partage) : `python3 outils/images.py .`
 - Après l’ajout d’une page : l’ajouter au menu (`<nav id="nav">`), au fil d’Ariane (`js/nav.js`, liste `T`),
   à `sitemap.xml`, à `sw.js` (liste `PRECACHE`, et changer `VERSION`) et à l’index de recherche `js/search-index.js`.
-- Animations de révision : bouton « Revoir en animation » sous les questions listées dans `ANIM` (`outils/qcm_fftir.py`) ;
-  scènes dessinées en SVG et textes lus par la synthèse vocale du navigateur dans `js/anim-revision.js` (objet `ANIMS`). Question 1 pour l’instant.
+- Animations de révision : bouton « Comprendre en animation » sous les questions listées dans `ANIM` (`outils/qcm_fftir.py`) ;
+  situation, temps de réflexion, bon réflexe et pourquoi, gestes à mémoriser (sans donner la réponse du QCM) ; scènes dessinées en SVG et textes lus par la synthèse vocale du navigateur dans `js/anim-revision.js` (objet `ANIMS`). Question 1 pour l’instant.
 - Pages ajoutées : `qcm-fftir-papier.html` (feuille vierge à imprimer), `encadrants.html` (faire passer le QCM au club, carnet de tir),
   `statistiques.html` (page interne, non indexée : questions le plus souvent ratées).
 - Statistiques anonymes : `js/qcm.js` envoie à Google Analytics, au premier calcul du score de chaque visite, un événement par
