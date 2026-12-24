@@ -34,6 +34,9 @@
 <link rel="preload" href="https://pistol.montirsportif.com/fonts/luciole-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=20261214qcm2">
 <style>
+.acc-go{margin:1rem 0}.acc-go .dop-btn{display:inline-block}
+/* téléphone : le logo et le picto sont déjà en haut de page ; le titre et le bouton tiennent dans le premier écran */
+@media(max-width:700px){#accueil .herologo{display:none}#accueil .hero{padding-top:1rem}#accueil .hero>div>img{display:none!important}.acc-go .dop-btn{display:block;text-align:center}}
 .pq{display:inline-block;width:28px;height:28px;color:var(--acc);vertical-align:middle;margin-right:.4rem;flex:none}
 /* révision */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -66,6 +69,7 @@ button.rv-b{font:inherit;background:transparent;cursor:pointer}
 <h1>Les QCM du tir sportif</h1>
 <p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-24">Mis à jour le 24 décembre 2026</time></p>
 <p class="lead">Entraînez-vous au QCM de sécurité de la FFTir et révisez-le avec le Manuel de tir sportif : pour chaque question, la page du manuel où chercher la réponse. D’autres QCM suivront.</p>
+<p class="acc-go"><a class="dop-btn" href="qcm-fftir.html">Faire le QCM de sécurité</a></p>
 <nav class="somm" aria-label="Sommaire"><p class="somm-t">Sommaire</p><ul><li><a href="#qcm-securite">Le QCM de sécurité de la FFTir</a><span> — 20 questions et votre score</span></li><li><a href="#securite">Réviser la sécurité</a><span> — 15 questions</span></li><li><a href="#technique">Réviser la technique</a><span> — 5 questions</span></li><li><a href="#questions-ouvertes">Les deux questions ouvertes</a><span> — Motivation et éthique</span></li><li><a href="#le-manuel">Le manuel en entier</a><span> — Tout lire</span></li></ul></nav></div>
 <figure class="herologo"><div class="herologo-in"><img src="img/logo.webp" alt="Logo MonTirSportif" width="700" height="449"></div></figure></div>
 
