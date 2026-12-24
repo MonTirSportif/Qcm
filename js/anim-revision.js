@@ -14,7 +14,7 @@
   function d(s) { return 'style="animation-delay:' + s + 's"'; }
   function mv(dx, dy, s, dur) { return 'style="--dx:' + dx + 'px;--dy:' + dy + 'px;animation-delay:' + (s || 0) + 's;animation-duration:' + (dur || 1.2) + 's"'; }
   function T(x, y, t, cls, ext) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" class="an-txt ' + (cls || '') + '" ' + (ext || '') + '>' + t + '</text>'; }
-  function titre(t, cls) { return '<g><rect x="16" y="14" width="' + Math.round(t.length * 11.5 + 30) + '" height="40" rx="20" class="' + (cls || 'f-acc') + '"/><text x="31" y="41" class="an-tit">' + t + '</text></g>'; }
+  function titre(t, cls) { return '<g><rect x="16" y="14" width="' + Math.round(t.length * 11.5 + 40) + '" height="40" rx="20" class="' + (cls || 'f-acc') + '"/><text x="31" y="41" class="an-tit">' + t + '</text></g>'; }
   function sol(y) { return '<line x1="10" y1="' + y + '" x2="630" y2="' + y + '" class="s-gris" stroke-width="4"/>'; }
 
   /* pistolet semi-automatique (≈ 196 × 130), canon à droite */
