@@ -14,6 +14,7 @@ feuille commune `https://pistol.montirsportif.com/css/mts-commun.css` chargée e
   `qcm-fftir.html` (le QCM de sécurité de la FFTir, score seul, sans les bonnes réponses : questions dans `outils/qcm_fftir.py`, page fabriquée à partir de `outils/qcm-fftir.modele.html` par `python3 outils/qcm_fftir.py` ; correction et score par `js/qcm.js`),
   `a-propos.html` (avec le tableau de l’activité des sites, obligatoire dès la création), `404.html`, `offline.html`.
 - Couleur du site : bleu ciel — identité #0284C7, textes et liens #0369A1, mode sombre #38BDF8 (définie dans `pistol/css/mts-commun.css`).
+- Visuel à droite de chaque question de `qcm-fftir.html` : dessins, légendes et descriptions dans `outils/visuels_qcm.py`, qui fabrique `img/visuels-qcm.svg` (appelé par `outils/qcm_fftir.py`). Il montre la situation ou le vocabulaire, jamais la réponse. Après un changement de dessin, augmenter `?v=` dans `figure()` et dans `sw.js`.
 - Feuille de style, scripts, polices, logo et pictos des autres sites : repris du site juge (scripts adaptés : `js/nav.js` liste `T` et sélecteur de site, `js/search.js` `SELF`, `js/share.js`).
 - Images propres au site (picto, favicon, icônes d’application, image de partage) : `python3 outils/images.py .`
 - Après l’ajout d’une page : l’ajouter au menu (`<nav id="nav">`), au fil d’Ariane (`js/nav.js`, liste `T`),

@@ -5,7 +5,9 @@ La page ne montre jamais les bonnes réponses : seul le score est affiché (js/q
 Les bonnes réponses sont codées dans l'attribut data-k du formulaire (une valeur par question,
 masque des cases à cocher, brouillé par la clé K) : elles n'apparaissent pas en clair dans la page.
 Les explications ci-dessous servent de mémo pour l'équipe ; elles ne sont pas publiées."""
-import html, os, re
+import html, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import visuels_qcm  # visuel à droite de chaque question : la situation, jamais la réponse
 
 # (numéro, partie, question, [(réponse, bonne ?)], explication)
 Q = [
@@ -116,9 +118,9 @@ def bloc(n, q, rep, expl):
         rid = 'q%d-%d' % (n, i + 1)
         lis.append('<li><input type="checkbox" id="%s" name="q%d" value="%d"><label for="%s">%s</label></li>'
                    % (rid, n, i + 1, rid, E(t)))
-    return ('<fieldset class="qq" id="question-%d"><legend>%s<span class="qn">%d</span> %s</legend>'
-            '<p class="qh">%s</p><ul class="qr">%s</ul></fieldset>'
-            % (n, pq(n), n, E(q), 'Plusieurs réponses possibles.' if plus else 'Une seule bonne réponse.', ''.join(lis)))
+    return ('<div class="qrow"><fieldset class="qq" id="question-%d"><legend>%s<span class="qn">%d</span> %s</legend>'
+            '<p class="qh">%s</p><ul class="qr">%s</ul></fieldset>%s</div>'
+            % (n, pq(n), n, E(q), 'Plusieurs réponses possibles.' if plus else 'Une seule bonne réponse.', ''.join(lis), visuels_qcm.figure(n)))
 
 
 def code(n, rep):
@@ -153,6 +155,7 @@ def rev(n, q):
 
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+visuels_qcm.ecrire(ROOT)
 modele = open(os.path.join(ROOT, 'outils', 'qcm-fftir.modele.html'), encoding='utf-8').read()
 cle = '.'.join(code(n, r) for n, p, q, r, x in Q)
 page = modele.replace('<!--SECURITE-->', sec).replace('<!--TECHNIQUE-->', tec).replace('data-k=""', 'data-k="%s"' % cle)
