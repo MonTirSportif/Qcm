@@ -59,7 +59,7 @@
             '<g class="a-sh" ' + d(.6) + '>' + VOIT(30, 230) + '</g>' +
             '<g transform="translate(330 80)"><rect x="-20" y="-16" width="290" height="196" rx="16" class="f-carte s-gris" stroke-width="3"/>' +
             '<g class="a-tg" style="--r:12deg;animation-delay:.6s;transform-origin:100px 60px">' + PIST({ balle: true, balleCls: 'a-pu', balleSt: d(1.2) }) + '</g>' +
-            T(125, 165, 'Une cartouche dans la chambre', 'an-rouge a-in', d(1.6)) + '</g>' +
+            T(125, 165, 'Cartouche en chambre', 'an-rouge a-in', d(1.6)) + '</g>' +
             DANGER(230, 140, d(2.2)) },
 
         { t: 'Le bon réflexe se prend à la maison, avant de partir. On retire le chargeur, on ouvre la culasse, et on regarde dans la chambre pour vérifier qu’elle est vide. Les cartouches voyagent à part. Une arme sans munition ne peut pas tirer, même si elle tombe.',
