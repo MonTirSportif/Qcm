@@ -26,3 +26,4 @@ feuille commune `https://pistol.montirsportif.com/css/mts-commun.css` chargée e
 - Statistiques anonymes : `js/qcm.js` envoie à Google Analytics, au premier calcul du score de chaque visite, un événement par
   question (`qcm_fftir_q04_faux`, `…_juste`, `…_vide`) et `qcm_fftir_reussi` / `qcm_fftir_echec`. Chaque nuit,
   `prep/.github/scripts/activite.py` les compte dans `prep/data/qcm.json`, lu par `js/statistiques.js`.
+- `plan-du-site.html` : sommaire du site ; à compléter à chaque page ou partie ajoutée (menu ☰ et pied de page y mènent).

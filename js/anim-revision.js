@@ -520,7 +520,7 @@
     '.anv-sub{min-height:4.4em;margin:.6rem .2rem .4rem;font-size:1.02rem;line-height:1.45}' +
     '.anv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}' +
     '.anv-bar button{min-height:44px;padding:.4rem .9rem;border:2px solid var(--acc);border-radius:8px;background:transparent;color:var(--acc);font:inherit;font-weight:700;cursor:pointer}' +
-    '.anv-bar button:hover,.anv-bar button:focus-visible{background:var(--acc);color:#fff}' +
+    '.anv-bar button:hover,.anv-bar button:focus-visible{background:var(--acc);color:var(--mts-btn-texte,#fff)}' +
     '.anv-bar button[aria-pressed="false"]{border-style:dashed}' +
     '.anv-pts{display:flex;gap:.35rem;margin-left:auto}.anv-pts span{width:12px;height:12px;border-radius:50%;border:2px solid var(--acc)}.anv-pts span.on{background:var(--acc)}' +
     '.f-metal{fill:#3b4350}.f-metal2{fill:#2b313a}.f-chg{fill:#555f6e}.f-laiton{fill:#c9962b}.f-plomb{fill:#7d828a}' +

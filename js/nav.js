@@ -5,6 +5,7 @@
   var here = location.href.split('#')[0].split('?')[0];
   var key = base && here.indexOf(base) === 0 ? here.slice(base.length) : '';
   if (key === '' || /\/$/.test(key)) key += 'index.html';
+  if (document.getElementById('introuvable')) key = '404.html'; /* servie à n'importe quelle adresse */
   function rel(p) { return base + p; }
 
   var P = {
@@ -24,7 +25,9 @@
     'qcm-fftir-papier.html': ['Version papier', 'qcm-fftir.html'],
     'encadrants.html': ['Encadrants', 'index.html'],
     'statistiques.html': ['Statistiques du QCM', 'a-propos.html'],
-    'a-propos.html': ['À propos', 'index.html']
+    'a-propos.html': ['À propos', 'index.html'],
+    'plan-du-site.html': ['Plan du site', 'index.html'],
+    '404.html': ['Page introuvable', 'index.html']
   };
   window.MTS_T = T; window.MTS_KEY = key; window.MTS_BASE = base;
 
@@ -116,10 +119,10 @@
       }
     });
     h('Se repérer');
-    add(rel('c-est-nouveau.html'), ico('star') + "C'est nouveau");
     add(rel('plan-du-site.html'), ico('map') + 'Plan du site');
     h('Aussi chez MonTirSportif');
-    [['https://guide.montirsportif.com/' + ((document.documentElement.lang || 'fr').slice(0, 2) === 'fr' ? '' : (document.documentElement.lang || 'fr').slice(0, 2) + '/'), ({ fr: 'Le guide', en: 'The guide', de: 'Wegweiser', es: 'La guía', it: 'La guida', pt: 'O guia' }[(document.documentElement.lang || 'fr').slice(0, 2)] || 'Le guide') + ' ↗'], ['https://pistol.montirsportif.com/', 'Le site Pistolet ↗'], ['https://rifle.montirsportif.com/', 'Le site Carabine ↗'], ['https://edt.montirsportif.com/', 'Le site École de tir ↗'], ['https://sq.montirsportif.com/', 'SQ ↗'], ['https://thot.montirsportif.com/', 'Le site Thot ↗'], ['https://tar.montirsportif.com/', 'Le site TAR ↗'], ['https://club.montirsportif.com/', 'Le site Club ↗'], ['https://actu.montirsportif.com/', 'Le site Actu ↗']].forEach(function (x) { var l = add(x[0], x[1]); l.target = '_blank'; l.rel = 'noopener'; });
+/* mêmes sites et même ordre que le sélecteur de site ; dans le même onglet (charte de navigation) */
+    [['guide', 'Le guide'], ['pistol', 'Pistolet'], ['prep', 'Préparation'], ['rifle', 'Carabine'], ['edt', 'École de tir'], ['sq', 'SQ'], ['tar', 'TAR'], ['handi', 'Handi'], ['juge', 'Juge'], ['secu', 'Sécurité'], ['club', 'Club'], ['iau', 'Arbalète'], ['mlaic', 'Armes anciennes'], ['prov', 'Prov'], ['thot', 'Thot'], ['actu', 'Actu']].forEach(function (x) { add('https://' + x[0] + '.montirsportif.com/', x[1]); });
     document.body.appendChild(m);
 
     function place() { var r = document.querySelector('header').getBoundingClientRect(); m.style.top = Math.max(0, r.bottom) + 'px'; }

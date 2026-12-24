@@ -57,7 +57,7 @@
 .f-note{font-weight:700}
 .f-sig{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.4rem}
 .f-sig p{border:1px solid #888;border-radius:4px;height:5.5em;padding:.3rem .5rem;font-size:.85rem;color:#444}
-.imp-b{font:inherit;font-weight:700;min-height:44px;padding:.6rem 1.2rem;border-radius:8px;cursor:pointer;background:var(--acc);color:#fff;border:2px solid var(--acc)}
+.imp-b{font:inherit;font-weight:700;min-height:44px;padding:.6rem 1.2rem;border-radius:8px;cursor:pointer;background:var(--acc);color:var(--mts-btn-texte,#fff);border:2px solid var(--acc)}
 .note-ecran{font-size:.875rem;color:var(--mut,#555b66);max-width:760px}
 @media (max-width:600px){.f-ident,.f-o.deux{grid-template-columns:1fr}.feuille{padding:.9rem}}
 @media print{
@@ -90,11 +90,11 @@
 <p class="f-titre">Questionnaire de contrôle des connaissances – sécurité</p>
 <div class="f-ident"><p>Nom : <span class="lg"></span></p><p>Prénom : <span class="lg"></span></p><p>N° de licence : <span class="lg"></span></p><p>Club : <span class="lg"></span></p><p>Ligue : <span class="lg"></span></p></div>
 <div class="f-consigne"><p>Cochez la ou les cases qui correspondent à vos réponses. Une question peut avoir <b>une ou plusieurs bonnes réponses</b>.</p><p>Pour réussir, il faut au moins <b>13 bonnes réponses sur 15</b> aux questions de sécurité.</p></div>
-<h2 class="f-h2">Connaissance de la sécurité</h2>
+<h2 class="f-h2" id="securite">Connaissance de la sécurité</h2>
 <!--SECURITE-->
-<h2 class="f-h2">Connaissance de la technique</h2>
+<h2 class="f-h2" id="technique">Connaissance de la technique</h2>
 <!--TECHNIQUE-->
-<h2 class="f-h2">Questions ouvertes</h2>
+<h2 class="f-h2" id="questions-ouvertes">Questions ouvertes</h2>
 <!--OUVERTES-->
 <div class="f-ctrl"><p class="f-note">Note de sécurité : ______ / 15 &nbsp;&nbsp;·&nbsp;&nbsp; Technique : ______ / 5 &nbsp;&nbsp;·&nbsp;&nbsp; <span class="cb" aria-hidden="true"></span> Réussi &nbsp;&nbsp; <span class="cb" aria-hidden="true"></span> À repasser</p>
 <p>Rempli le : <span class="lg"></span></p><p>Nom, prénom et fonction du contrôleur : <span class="lg"></span></p>
@@ -102,13 +102,13 @@
 </div>
 <p class="haut-page ecran" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Haut de page</a></p></main>
 <footer> <img class="footlogo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"> <p><b>MonTirSportif</b> — La passion du tir et du partage. Nous écrire : <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
-<p class="foot-links"><a href="index.html">Accueil</a> · <a href="a-propos.html">À propos</a> · <a href="https://pistol.montirsportif.com/bensport.html">bensport</a></p>
+<p class="foot-links"><a href="index.html">Accueil</a> · <a href="plan-du-site.html">Plan du site</a> · <a href="a-propos.html">À propos</a> · <a href="https://pistol.montirsportif.com/bensport.html">bensport</a></p>
 <div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/mentions-legales.html">Mentions légales</a> · <a href="https://pistol.montirsportif.com/confidentialite.html">Confidentialité et cookies</a></p></div>
 <script src="https://pistol.montirsportif.com/js/footer-commun.js" defer></script>
 </footer>
 
 <script src="js/share.js?v=20261214qcm"></script>
-<script src="js/nav.js?v=20261224mlaic" defer></script>
+<script src="js/nav.js?v=20261224plan" defer></script>
 <script src="js/search.js?v=20261214qcm" data-base=""></script>
 <script src="js/listen.js"></script>
 

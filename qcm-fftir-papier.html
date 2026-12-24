@@ -57,7 +57,7 @@
 .f-note{font-weight:700}
 .f-sig{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.4rem}
 .f-sig p{border:1px solid #888;border-radius:4px;height:5.5em;padding:.3rem .5rem;font-size:.85rem;color:#444}
-.imp-b{font:inherit;font-weight:700;min-height:44px;padding:.6rem 1.2rem;border-radius:8px;cursor:pointer;background:var(--acc);color:#fff;border:2px solid var(--acc)}
+.imp-b{font:inherit;font-weight:700;min-height:44px;padding:.6rem 1.2rem;border-radius:8px;cursor:pointer;background:var(--acc);color:var(--mts-btn-texte,#fff);border:2px solid var(--acc)}
 .note-ecran{font-size:.875rem;color:var(--mut,#555b66);max-width:760px}
 @media (max-width:600px){.f-ident,.f-o.deux{grid-template-columns:1fr}.feuille{padding:.9rem}}
 @media print{
@@ -90,7 +90,7 @@
 <p class="f-titre">Questionnaire de contrôle des connaissances – sécurité</p>
 <div class="f-ident"><p>Nom : <span class="lg"></span></p><p>Prénom : <span class="lg"></span></p><p>N° de licence : <span class="lg"></span></p><p>Club : <span class="lg"></span></p><p>Ligue : <span class="lg"></span></p></div>
 <div class="f-consigne"><p>Cochez la ou les cases qui correspondent à vos réponses. Une question peut avoir <b>une ou plusieurs bonnes réponses</b>.</p><p>Pour réussir, il faut au moins <b>13 bonnes réponses sur 15</b> aux questions de sécurité.</p></div>
-<h2 class="f-h2">Connaissance de la sécurité</h2>
+<h2 class="f-h2" id="securite">Connaissance de la sécurité</h2>
 <div class="f-q"><p class="f-qt">1. Pour aller de chez vous au stand, comment transportez-vous votre arme ?</p><p class="f-qh">Plusieurs réponses possibles.</p><ul class="f-o"><li><span class="cb" aria-hidden="true"></span>Vide de toute munition</li><li><span class="cb" aria-hidden="true"></span>Dans un étui de ceinture (holster)</li><li><span class="cb" aria-hidden="true"></span>Démontée : une pièce de sécurité est retirée</li><li><span class="cb" aria-hidden="true"></span>Portée sur vous</li><li><span class="cb" aria-hidden="true"></span>Dans une mallette ou une housse</li><li><span class="cb" aria-hidden="true"></span>Chargée</li><li><span class="cb" aria-hidden="true"></span>Munie d’un dispositif qui empêche de s’en servir tout de suite (verrou de pontet par exemple)</li></ul></div>
 <div class="f-q"><p class="f-qt">2. Les munitions peuvent-elles voyager dans la même mallette que l’arme ?</p><p class="f-qh">Une seule bonne réponse.</p><ul class="f-o"><li><span class="cb" aria-hidden="true"></span>Oui</li><li><span class="cb" aria-hidden="true"></span>Non, dans un contenant à part</li></ul></div>
 <div class="f-q"><p class="f-qt">3. En arrivant au stand, que faites-vous ?</p><p class="f-qh">Une seule bonne réponse.</p><ul class="f-o"><li><span class="cb" aria-hidden="true"></span>Je sors l’arme de sa mallette et je la porte jusqu’au pas de tir</li><li><span class="cb" aria-hidden="true"></span>J’apporte la mallette au pas de tir et je n’en sors l’arme qu’à cet endroit</li></ul></div>
@@ -106,13 +106,13 @@
 <div class="f-q"><p class="f-qt">13. Votre arme chargée a un incident de tir. Que pouvez-vous faire ?</p><p class="f-qh">Plusieurs réponses possibles.</p><ul class="f-o"><li><span class="cb" aria-hidden="true"></span>Appeler un responsable du club sans quitter mon poste de tir</li><li><span class="cb" aria-hidden="true"></span>La réparer dans le stand, derrière le pas de tir</li><li><span class="cb" aria-hidden="true"></span>La mettre en sécurité</li><li><span class="cb" aria-hidden="true"></span>La remettre en état au pas de tir, canon vers les cibles ou la butte de tir</li></ul></div>
 <div class="f-q"><p class="f-qt">14. À la maison, comment rangez-vous une arme soumise à autorisation (catégorie B) ?</p><p class="f-qh">Plusieurs réponses possibles.</p><ul class="f-o"><li><span class="cb" aria-hidden="true"></span>Dans un coffre-fort, une armoire forte ou une pièce forte</li><li><span class="cb" aria-hidden="true"></span>Dans une mallette fermée à clé</li><li><span class="cb" aria-hidden="true"></span>Ses munitions dans le même coffre-fort, la même armoire forte ou la même pièce forte</li></ul></div>
 <div class="f-q"><p class="f-qt">15. Et une arme soumise à déclaration ou à enregistrement (catégorie C) ? Trois réponses sont bonnes.</p><p class="f-qh">Plusieurs réponses possibles.</p><ul class="f-o"><li><span class="cb" aria-hidden="true"></span>Dans une mallette fermée à clé</li><li><span class="cb" aria-hidden="true"></span>Dans un coffre-fort ou une armoire forte</li><li><span class="cb" aria-hidden="true"></span>En retirant une pièce essentielle, qui la rend inutilisable</li><li><span class="cb" aria-hidden="true"></span>Avec un dispositif qui empêche de l’emporter</li></ul></div>
-<h2 class="f-h2">Connaissance de la technique</h2>
+<h2 class="f-h2" id="technique">Connaissance de la technique</h2>
 <div class="f-q"><p class="f-qt">16. En quoi consiste le lâcher ?</p><p class="f-qh">Une seule bonne réponse.</p><ul class="f-o"><li><span class="cb" aria-hidden="true"></span>Appuyer sur la queue de détente jusqu’au départ du coup</li><li><span class="cb" aria-hidden="true"></span>Poser son arme sur la table de tir</li></ul></div>
 <div class="f-q"><p class="f-qt">17. Que peut provoquer un mauvais lâcher ?</p><p class="f-qh">Plusieurs réponses possibles.</p><ul class="f-o deux"><li><span class="cb" aria-hidden="true"></span>Enrayer l’arme</li><li><span class="cb" aria-hidden="true"></span>Faire bouger l’arme au départ du coup</li><li><span class="cb" aria-hidden="true"></span>Manquer le point visé</li></ul></div>
 <div class="f-q"><p class="f-qt">18. Quels éléments alignez-vous pour bien viser ?</p><p class="f-qh">Plusieurs réponses possibles.</p><ul class="f-o deux"><li><span class="cb" aria-hidden="true"></span>Le guidon</li><li><span class="cb" aria-hidden="true"></span>L’œil</li><li><span class="cb" aria-hidden="true"></span>Le cran de mire</li><li><span class="cb" aria-hidden="true"></span>La cible</li></ul></div>
 <div class="f-q"><p class="f-qt">19. L’œil ne voit pas net à plusieurs distances en même temps. Que regardez-vous net ?</p><p class="f-qh">Une seule bonne réponse.</p><ul class="f-o"><li><span class="cb" aria-hidden="true"></span>Le visuel de la cible</li><li><span class="cb" aria-hidden="true"></span>La ligne de mire : le guidon dans le cran de mire</li></ul></div>
 <div class="f-q"><p class="f-qt">20. Pour envoyer vos impacts plus à droite, de quel côté déplacez-vous la hausse ?</p><p class="f-qh">Une seule bonne réponse.</p><ul class="f-o"><li><span class="cb" aria-hidden="true"></span>À gauche</li><li><span class="cb" aria-hidden="true"></span>À droite</li></ul></div>
-<h2 class="f-h2">Questions ouvertes</h2>
+<h2 class="f-h2" id="questions-ouvertes">Questions ouvertes</h2>
 <div class="f-q"><p class="f-qt">21. Pourquoi avez-vous choisi le tir sportif ?</p><div class="f-lignes"><span></span><span></span><span></span><span></span></div></div>
 <div class="f-q"><p class="f-qt">22. Sur quels principes reposent l’éthique de la FFTir et du tir sportif ?</p><div class="f-lignes"><span></span><span></span><span></span><span></span></div></div>
 <div class="f-ctrl"><p class="f-note">Note de sécurité : ______ / 15 &nbsp;&nbsp;·&nbsp;&nbsp; Technique : ______ / 5 &nbsp;&nbsp;·&nbsp;&nbsp; <span class="cb" aria-hidden="true"></span> Réussi &nbsp;&nbsp; <span class="cb" aria-hidden="true"></span> À repasser</p>
@@ -121,13 +121,13 @@
 </div>
 <p class="haut-page ecran" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Haut de page</a></p></main>
 <footer> <img class="footlogo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"> <p><b>MonTirSportif</b> — La passion du tir et du partage. Nous écrire : <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
-<p class="foot-links"><a href="index.html">Accueil</a> · <a href="a-propos.html">À propos</a> · <a href="https://pistol.montirsportif.com/bensport.html">bensport</a></p>
+<p class="foot-links"><a href="index.html">Accueil</a> · <a href="plan-du-site.html">Plan du site</a> · <a href="a-propos.html">À propos</a> · <a href="https://pistol.montirsportif.com/bensport.html">bensport</a></p>
 <div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/mentions-legales.html">Mentions légales</a> · <a href="https://pistol.montirsportif.com/confidentialite.html">Confidentialité et cookies</a></p></div>
 <script src="https://pistol.montirsportif.com/js/footer-commun.js" defer></script>
 </footer>
 
 <script src="js/share.js?v=20261214qcm"></script>
-<script src="js/nav.js?v=20261224mlaic" defer></script>
+<script src="js/nav.js?v=20261224plan" defer></script>
 <script src="js/search.js?v=20261214qcm" data-base=""></script>
 <script src="js/listen.js"></script>
 
