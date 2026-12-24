@@ -20,7 +20,7 @@ feuille commune `https://pistol.montirsportif.com/css/mts-commun.css` chargée e
   à `sitemap.xml`, à `sw.js` (liste `PRECACHE`, et changer `VERSION`) et à l’index de recherche `js/search-index.js`.
 - Animations de révision : bouton « Comprendre en animation » sous les questions listées dans `ANIM` (`outils/qcm_fftir.py`) ;
   situation, temps de réflexion, bon réflexe et pourquoi, gestes à mémoriser (sans donner la réponse du QCM) ; scènes dessinées en SVG et textes lus par la synthèse vocale du navigateur dans `js/anim-revision.js` (objet `ANIMS`). Question 1 pour l’instant.
-- Pages ajoutées : `qcm-fftir-papier.html` (feuille vierge à imprimer), `encadrants.html` (faire passer le QCM au club, carnet de tir),
+- Pages ajoutées : `qcm-fftir-papier.html` (feuille vierge à imprimer), `encadrants.html` (faire passer le QCM au club, enregistrer la réussite),
   `statistiques.html` (page interne, non indexée : questions le plus souvent ratées).
 - Statistiques anonymes : `js/qcm.js` envoie à Google Analytics, au premier calcul du score de chaque visite, un événement par
   question (`qcm_fftir_q04_faux`, `…_juste`, `…_vide`) et `qcm_fftir_reussi` / `qcm_fftir_echec`. Chaque nuit,

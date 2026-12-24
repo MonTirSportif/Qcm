@@ -14,7 +14,7 @@ Q = [
    ("Démontée : une pièce de sécurité est retirée", True), ("Portée sur vous", False),
    ("Dans une mallette ou une housse", True), ("Chargée", False),
    ("Munie d’un dispositif qui empêche de s’en servir tout de suite (verrou de pontet par exemple)", True)],
-  "L’arme voyage vide, rangée dans une mallette ou une housse, et démontée ou verrouillée. Votre licence en cours de validité vous autorise à la transporter ; pour une arme de catégorie B, prenez aussi votre carnet de tir."),
+  "L’arme voyage vide, rangée dans une mallette ou une housse, et démontée ou verrouillée. Votre licence en cours de validité vous autorise à la transporter."),
  (2, 's', "Les munitions peuvent-elles voyager dans la même mallette que l’arme ?", [
    ("Oui", False), ("Non, dans un contenant à part", True)],
   "Arme et munitions voyagent séparément."),
