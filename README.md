@@ -1,6 +1,6 @@
 # MonTirSportif – QCM
 
-https://qcm.montirsportif.com/ — les QCM du tir sportif. **Site en construction.**
+https://qcm.montirsportif.com/ — les QCM du tir sportif.
 
 **Site en français uniquement** : pas de version traduite (pas de dossiers /en/, /de/…, pas de liens hreflang ni de choix de langue).
 
@@ -10,7 +10,7 @@ feuille commune `https://pistol.montirsportif.com/css/mts-commun.css` chargée e
 (`data-mts-site="qcm"` sur `<html>`), pied de page commun, mêmes scripts (`js/nav.js`, `js/search.js`,
 `js/share.js`, `js/listen.js`), application installable (`sw.js`, `manifest.webmanifest`).
 
-- Pages : `index.html` (accueil : visuel « en construction » dessiné en SVG, sommaire, et la révision du QCM de sécurité : pour chaque question, la page du manuel et un bouton pour l’afficher ; `qcm-fftir-revision.html` redirige vers cette partie),
+- Pages : `index.html` (accueil : sommaire, et la révision du QCM de sécurité : pour chaque question, la page du manuel et un bouton pour l’afficher ; `qcm-fftir-revision.html` redirige vers cette partie),
   `qcm-fftir.html` (le QCM de sécurité de la FFTir, score seul, sans les bonnes réponses : questions dans `outils/qcm_fftir.py`, page fabriquée à partir de `outils/qcm-fftir.modele.html` par `python3 outils/qcm_fftir.py` ; correction et score par `js/qcm.js`),
   `a-propos.html` (avec le tableau de l’activité des sites, obligatoire dès la création), `404.html`, `offline.html`.
 - Couleur du site : bleu ciel — identité #0284C7, textes et liens #0369A1, mode sombre #38BDF8 (définie dans `pistol/css/mts-commun.css`).

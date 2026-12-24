@@ -107,4 +107,4 @@ def partage(path, kicker, title_lines):
 
 
 Image.open(OUT + '/img/logo.png').convert('RGBA').save(TMP + '/logo.png')
-partage(OUT + '/img/partage/index.jpg', 'QCM · MONTIRSPORTIF', ['Les QCM du tir sportif', 'Site en construction'])
+partage(OUT + '/img/partage/index.jpg', 'QCM · MONTIRSPORTIF', ['Les QCM du tir sportif', 'Réviser et se tester'])
