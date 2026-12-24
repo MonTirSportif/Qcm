@@ -102,7 +102,7 @@ K = 0x5A3C
 
 # Picto de chaque question (img/pictos-qcm.svg) : il illustre le thème, jamais la réponse.
 PICTO = {1: 'mallette', 2: 'munitions', 3: 'stand', 4: 'drapeau', 5: 'cartouche', 6: 'detente', 7: 'attention',
-         8: 'interdit', 9: 'visee', 10: 'pause', 11: 'cibles', 12: 'lunettes', 13: 'incident', 14: 'coffre',
+         8: 'direction', 9: 'visee', 10: 'pause', 11: 'cibles', 12: 'lunettes', 13: 'incident', 14: 'coffre',
          15: 'cadenas', 16: 'lacher', 17: 'lacher', 18: 'alignement', 19: 'oeil', 20: 'hausse',
          21: 'motivation', 22: 'ethique'}
 
