@@ -173,6 +173,14 @@
   var PENSE = 7; /* secondes laissées pour réfléchir */
   var actif = null;
 
+  /* ---------- barre de progression des animations (charte ergonomique du guide) : n étapes ; renvoie regler(étape, avancement de 0 à 1) ---------- */
+  function barre(el, n, nom, dire) {
+    if (!document.getElementById('mts-pg-css')) { var st = document.createElement('style'); st.id = 'mts-pg-css'; st.textContent = '.mts-pg{position:relative;box-sizing:border-box;width:100%;height:12px;border:1px solid #7b8794;border-radius:99px;overflow:hidden;background:rgba(123,135,148,.18)}.mts-pg i{display:block;height:100%;width:0;background:var(--acc,#12938a)}.mts-pg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(100% - 1px),#7b8794 0) 0 0/calc(100%/var(--n)) 100%}@media print{.mts-pg{display:none}}'; document.head.appendChild(st); }
+    el.classList.add('mts-pg'); el.setAttribute('role', 'progressbar'); el.setAttribute('aria-label', nom); el.setAttribute('aria-valuemin', 0); el.innerHTML = '<i></i>'; var vu = -1;
+    function regler(k, f) { el.firstChild.style.width = (100 * Math.min(1, (k + f) / n)).toFixed(2) + '%'; if (k !== vu) { vu = k; el.setAttribute('aria-valuenow', k + 1); el.setAttribute('aria-valuetext', dire(k + 1, n)); } }
+    regler.etapes = function (m) { n = m; vu = -1; el.style.setProperty('--n', n); el.setAttribute('aria-valuemax', n); }; regler.etapes(n); return regler;
+  }
+
   function lecteur(cont, A) {
     var n = A.scenes.length, i = 0, joue = false, voix = !!synth, minuteur = null, jeton = 0;
     cont.innerHTML =
@@ -180,14 +188,18 @@
       A.scenes.map(function (s, k) { return '<g class="sc" data-i="' + k + '">' + s.svg + '</g>'; }).join('') + '</svg>' +
       '<p class="anv-pense" hidden role="status">🤔 À vous de réfléchir…<i><b></b></i></p></div>' +
       '<p class="anv-sub" aria-live="polite"></p>' +
-      '<div class="anv-bar"><button type="button" class="anv-jouer">⏸ Pause</button><button type="button" class="anv-prec" aria-label="Image précédente">◀</button><button type="button" class="anv-suiv" aria-label="Image suivante">▶</button>' +
+      '<div class="anv-pg"></div><div class="anv-bar"><button type="button" class="anv-jouer">⏸ Pause</button><button type="button" class="anv-prec" aria-label="Image précédente">◀</button><button type="button" class="anv-suiv" aria-label="Image suivante">▶</button>' +
       '<button type="button" class="anv-voix" aria-pressed="' + voix + '"' + (synth ? '' : ' hidden') + '>🔊 Voix</button>' +
       '<span class="anv-pts" aria-hidden="true">' + A.scenes.map(function () { return '<span></span>'; }).join('') + '</span></div></div>';
     var sc = cont.querySelectorAll('.sc'), sub = cont.querySelector('.anv-sub'), pts = cont.querySelectorAll('.anv-pts span'),
-      bJ = cont.querySelector('.anv-jouer'), bV = cont.querySelector('.anv-voix'), pe = cont.querySelector('.anv-pense');
+      bJ = cont.querySelector('.anv-jouer'), bV = cont.querySelector('.anv-voix'), pe = cont.querySelector('.anv-pense'),
+      G = barre(cont.querySelector('.anv-pg'), n, 'Avancement de l’animation', function (k, m) { return 'Image ' + k + ' sur ' + m; });
+    cont.querySelector('.anv-pg').style.margin = '.5rem 0';
+    /* la barre avance au rythme de la lecture, temps de réflexion compris */
+    function defile(k, t) { var mon = jeton, t0 = performance.now(), d = Math.max(5000, t.length * 66) + (A.scenes[k].pense ? PENSE * 1000 : 1200); (function f(x) { if (mon !== jeton || !joue) return; var a = Math.min(1, Math.max(0, x - t0) / d); G(k, a); if (a < 1) requestAnimationFrame(f); })(t0); }
 
     function stopTout() { jeton++; clearTimeout(minuteur); if (synth) synth.cancel(); pe.hidden = true; }
-    function suivant() { if (i < n - 1) montre(i + 1, true); else { joue = false; maj(); } }
+    function suivant() { if (i < n - 1) montre(i + 1, true); else { joue = false; maj(); G(n - 1, 1); } }
     function apres(mon) {
       if (mon !== jeton || !joue) return;
       if (A.scenes[i].pense) {
@@ -203,8 +215,8 @@
       pts.forEach(function (p, j) { p.classList.toggle('on', j === k); });
       sub.textContent = A.scenes[k].t;
       joue = lire; maj();
-      if (!lire) return;
-      var t = A.scenes[k].t, mon = jeton;
+      if (!lire) { G(k, 0); return; }
+      var t = A.scenes[k].t, mon = jeton; defile(k, t);
       if (voix && synth) {
         var u = new SpeechSynthesisUtterance(t), v = voixFr();
         if (v) u.voice = v; u.lang = v ? v.lang : 'fr-FR'; u.rate = 0.95;
