@@ -138,7 +138,7 @@ PAGES = {1: 6, 2: 6, 3: 6, 4: 6, 5: 6, 6: 6, 7: 6, 8: 6, 9: 7, 10: 7, 11: 7, 12:
 OUVERTES = [(21, "Pourquoi avez-vous choisi le tir sportif ?"),
             (22, "Sur quels principes reposent l’éthique de la FFTir et du tir sportif ?")]
 # Questions qui ont une animation de révision (js/anim-revision.js, objet ANIMS) : numéro → identifiant.
-ANIM = {n: 'q%d' % n for n in range(1, 16)}
+ANIM = {n: 'q%d' % n for n in range(1, 21)}
 EXT = ('<span aria-hidden="true"> ↗</span><span class="vh"> (PDF, nouvel onglet)</span>')
 
 

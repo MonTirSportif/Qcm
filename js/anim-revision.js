@@ -410,6 +410,106 @@
     { t: 'À vous maintenant. Quelle solution convient le mieux chez vous ? Et où rangerez-vous les munitions ?' + FIN(7), svg: AVOUS(['Enfermer', 'ou retirer', 'ou attacher'], 7) }
   ] };
 
+  /* ---------- technique (questions 16 à 20) : organes de visée vus par le tireur ---------- */
+  function FLOU(c) { return '<g filter="url(#an-flou)">' + c + '</g>'; }
+  var FDEF = '<filter id="an-flou" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>';
+  /* carton de cible, visuel noir au centre */
+  function VISU(x, y, s, plus) { return G(x, y, s, '<rect x="-95" y="-95" width="190" height="212" rx="4" fill="#f6f1df" stroke="#8b95a3" stroke-width="3"/><circle r="70" stroke="#8b95a3" stroke-width="2"/><circle r="44" fill="#1b2430"/><circle r="14" stroke="#f6f1df" stroke-width="2"/>' + (plus || '')); }
+  function CRAN() { return '<path d="M-95 0H-26V38H26V0H95V72H-95Z" fill="#2b313a" stroke="#8b95a3" stroke-width="2"/>'; }
+  function GUID(c) { return '<rect x="-14" y="0" width="28" height="60" fill="' + (c || '#2b313a') + '" stroke="#8b95a3" stroke-width="2"/>'; }
+  function MIRE(x, y, s) { return G(x, y, s, GUID() + CRAN()); }
+  function IMP(l) { return l.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#c4302b" stroke="#fff" stroke-width="2"/>'; }).join(''); }
+  /* pistolet avec ses organes de visée (hausse à l'arrière, guidon à l'avant) */
+  function PVIS(o) { return '<rect x="8" y="-12" width="16" height="13" class="f-acc"/><rect x="180" y="-12" width="9" height="13" class="f-orange"/>' + PIST(o); }
+  /* jauge de pression du doigt : n barres, l'une après l'autre à partir de t0, toutes les p secondes */
+  function JAUGE(x, y, n, t0, p, cls) { var o = ''; for (var i = 0; i < n; i++) o += IN(t0 + i * p, '<rect x="' + (x + i * 24) + '" y="' + (y - 12 - i * 9) + '" width="18" height="' + (12 + i * 9) + '" rx="3" class="' + (cls || 'f-acc') + '"/>'); return o + '<path d="M' + (x - 6) + ' ' + (y + 4) + 'h' + (n * 24 + 6) + '" class="s-trait" stroke-width="4"/>'; }
+  function FLECHE(x, y, l, c) { var g = l > 0 ? -1 : 1; return '<path d="M' + x + ' ' + y + 'h' + l + 'm' + (g * 13) + ' -11l' + (-g * 13) + ' 11l' + (g * 13) + ' 11" class="' + (c || 's-acc') + '" stroke-width="6"/>'; }
+  IC.index = G(-40, -22, .4, PIST()) + G(-24, 5, .5, DOIGT(0, 0, 0)); IC.jauge = '<g transform="translate(-46 26)">' + [0, 1, 2, 3].map(function (i) { return '<rect x="' + (i * 24) + '" y="' + (-14 - i * 12) + '" width="18" height="' + (14 + i * 12) + '" rx="3" class="f-acc"/>'; }).join('') + '</g>';
+  IC.mire = MIRE(0, -14, .42); IC.cranm = G(0, -14, .42, CRAN()); IC.guidon = G(0, -26, .8, GUID('#f26a1b')); IC.visu = VISU(0, 0, .32); IC.flou = FLOU(VISU(0, 0, .38)); IC.group = VISU(2, 0, .36, IMP([[-60, -8], [-48, 12], [-66, 14]])); IC.sens = '<rect x="-34" y="-30" width="68" height="16" class="f-metal"/>' + FLECHE(-34, 4, 66) + IMP([[-22, 26], [0, 26], [22, 26]]);
+  IC.tenue = TIR(-14, 42, { s: .55, arme: true });
+
+  ANIMS.q16 = { titre: 'Comprendre le lâcher', scenes: [
+    { t: 'Vous êtes en position, votre respiration est calme, votre visée est prise. Il ne reste qu’une action, celle d’un seul doigt : l’index. Que doit-il faire ?',
+      svg: titre('La situation') + VISU(470, 150, .9) + MIRE(470, 212, .9) + G(50, 130, 1.15, PIST()) + IN(1.4, DOIGT(95, 204, 0)) + BULLE(330, 100, '?', 'a-in', d(2.8)) },
+    { t: 'Première façon : dès que la visée semble bonne, un appui brusque. Deuxième façon : une pression qui augmente doucement. À vous de réfléchir : laquelle laisse l’arme immobile ?', pense: true,
+      svg: titre('Deux façons d’appuyer') + '<path d="M320 80V290" class="s-gris" stroke-width="4" stroke-dasharray="10 10"/>' + '<g class="a-sh" ' + d(.8) + '>' + G(60, 95, .9, PIST()) + '</g>' + IN(1, '<rect x="120" y="222" width="26" height="60" rx="3" class="f-rouge"/><path d="M80 286h110" class="s-trait" stroke-width="4"/>') + T(235, 262, 'D’un coup', 'an-pt-s') + G(380, 95, .9, PIST()) + JAUGE(362, 282, 6, 2.4, .5) + T(568, 262, 'Peu à peu', 'an-pt-s') },
+    { t: 'Le bon geste : l’index se pose sur la queue de détente et appuie droit vers l’arrière. La pression augmente régulièrement, sans s’arrêter, jusqu’au départ du coup. Vous savez que le coup va partir, sans décider de l’instant.',
+      svg: titre('Le bon geste : progressif, jusqu’au bout', 'f-vert') + G(60, 95, 1.4, PIST()) + DOIGT(112, 186, 0) + IN(.8, FLECHE(320, 245, -90)) + IN(1, T(285, 278, 'Droit vers l’arrière', 'an-pt-s')) + JAUGE(420, 260, 7, 1.4, .8) + IN(7.2, T(505, 100, 'Le coup part') + COCHE(505, 145, .8)) },
+    { t: 'Attention au mot. Dans la vie courante, lâcher veut dire ouvrir la main. En tir, c’est l’inverse : la main continue de tenir l’arme, sans rien changer. Seul l’index travaille.',
+      svg: titre('Un mot qui trompe') + '<path d="M320 80V290" class="s-gris" stroke-width="4" stroke-dasharray="10 10"/>' + MV(0, 60, .8, 1, G(70, 90, .85, PIST())) + IN(1.8, NON(155, 195, 66) + T(155, 320, 'Ouvrir la main', 'an-rouge')) + IN(3, G(385, 105, 1, PIST()) + DOIGT(422, 170, 0) + T(480, 320, 'Seul l’index agit')) },
+    { t: 'Et quand le coup est parti ? On ne bouge pas tout de suite. On garde la visée et la position quelques instants. C’est la tenue : elle évite de bouger trop tôt, et vous aide à deviner où est votre impact.',
+      svg: titre('Après le départ : la tenue', 'f-vert') + PAS() + TIR(130, 300, { arme: true }) + IN(.6, '<path d="M226 206H535" class="s-acc" stroke-width="4" stroke-dasharray="10 8"/>') + IN(1.6, G(440, 130, .9, IC.horloge) + T(440, 185, 'Je garde ma visée', 'an-pt-s')) },
+    { t: 'À retenir. Un : je pose l’index. Deux : j’augmente la pression, jusqu’au départ du coup. Trois : je tiens ma visée encore un instant.',
+      svg: MEMO('À mémoriser : le lâcher', [['Je pose|l’index', IC.index], ['Je presse|peu à peu', IC.jauge], ['Je tiens|ma visée', IC.tenue]]) },
+    { t: 'À vous maintenant. Sur vos prochains tirs, pensez seulement à cette phrase : j’appuie, j’appuie, j’appuie, jusqu’au départ du coup.' + FIN(44), svg: AVOUS(['J’appuie,', 'j’appuie,', 'j’appuie…'], 44) }
+  ] };
+
+  ANIMS.q17 = { titre: 'Comprendre les effets d’un mauvais lâcher', scenes: [
+    { t: 'Votre visée était bien prise, vous en êtes sûr. Pourtant, l’impact est loin de l’endroit visé. Que s’est-il passé entre la visée et le départ du coup ?',
+      svg: titre('La situation') + VISU(180, 180, 1) + T(180, 335, 'Ce que je visais') + FLECHE(300, 190, 40) + VISU(470, 180, 1, IN(1.2, IMP([[-66, 62]]))) + T(470, 335, 'Mon impact') + BULLE(320, 105, '?', 'a-in', d(2.6)) },
+    { t: 'Regardez au ralenti. Le doigt appuie d’un coup sec, et toute la main se crispe avec lui. À vous de réfléchir : que fait l’arme juste avant que le projectile sorte du canon ?', pense: true,
+      svg: titre('Le coup de doigt', 'f-rouge') + '<g class="a-tg" style="--r:9deg;animation-delay:.8s;transform-origin:170px 220px">' + G(110, 110, 1.3, PIST()) + DOIGT(158, 194, 0) + '</g>' + IN(1.4, '<path d="M385 100q30 34 6 74m-12 -10l12 10l8 -15" class="s-rouge" stroke-width="5"/>') + VISU(550, 170, .7) },
+    { t: 'L’arme a bougé au moment du départ. La visée n’est plus celle que vous aviez prise, et le point visé est manqué. À dix mètres, un tout petit mouvement au bout du canon donne plusieurs centimètres d’écart en cible.',
+      svg: titre('L’arme bouge, l’impact s’éloigne', 'f-rouge') + G(30, 150, .7, PIST()) + '<path d="M172 162H470" class="s-gris" stroke-width="4" stroke-dasharray="10 8"/>' + IN(1, '<path d="M172 162L470 245" class="s-rouge" stroke-width="4"/>') + VISU(530, 162, .62) + IN(1.6, '<circle cx="480" cy="248" r="8" class="f-rouge"/>') + IN(2.4, T(145, 290, 'Petit mouvement ici') + T(490, 300, 'Grand écart là-bas', 'an-rouge')) },
+    { t: 'Ce n’est pas une panne. L’arme n’est pas enrayée : elle a très bien fonctionné, le coup est parti. C’est votre geste qui est à travailler, et c’est une bonne nouvelle : un geste, ça s’apprend.',
+      svg: titre('L’arme n’y est pour rien') + G(70, 120, 1, PIST()) + IN(.8, COCHE(165, 95, .8) + T(165, 285, 'L’arme fonctionne')) + '<path d="M320 90V290" class="s-gris" stroke-width="4" stroke-dasharray="10 10"/>' + IN(2.2, DOIGT(430, 170, 0) + '<circle cx="468" cy="170" r="62" class="s-acc" stroke-width="5"/>' + T(468, 285, 'Le geste se travaille', 'an-pt')) },
+    { t: 'Le bon réflexe : une pression régulière de l’index, le reste de la main ne change pas. L’arme reste stable, ou ne bouge pas davantage. L’impact arrive là où vous visiez.',
+      svg: titre('Le bon réflexe : presser sans bouger', 'f-vert') + G(40, 120, 1.05, PIST()) + DOIGT(79, 188, 0) + JAUGE(275, 260, 6, .6, .6) + VISU(535, 175, .85, IN(4.6, IMP([[-8, 6], [10, -6], [2, 16]]))) + IN(5.4, COCHE(535, 312, .8)) },
+    { t: 'Pour progresser, un exercice simple : le tir à sec, arme vide et vérifiée, au pas de tir ou dans la zone prévue. Regardez votre guidon au moment du départ : s’il ne bouge pas, votre lâcher est bon.',
+      svg: titre('L’exercice : le tir à sec', 'f-vert') + VISU(200, 163, .98) + MIRE(200, 229, .98) + IN(1.4, OEIL(500, 165) + FLECHE(410, 245, -85) + T(500, 240, 'Le guidon', 'an-pt') + T(500, 267, 'bouge-t-il ?', 'an-pt')) },
+    { t: 'À retenir. Un : je presse peu à peu. Deux : ma main reste tranquille, donc l’arme aussi. Trois : je regarde mon guidon jusqu’au bout.',
+      svg: MEMO('À mémoriser', [['Pression|progressive', IC.jauge], ['L’arme|reste stable', IC.canon], ['Je regarde|le guidon', IC.mire]]) },
+    { t: 'À vous maintenant. Au prochain tir manqué, ne changez pas tout de suite vos réglages : demandez-vous d’abord comment était votre lâcher.' + FIN(44), svg: AVOUS(['L’arme', 'ne bouge pas,', 'seul l’index', 'travaille'], 44) }
+  ] };
+
+  ANIMS.q18 = { titre: 'Comprendre l’alignement de la visée', scenes: [
+    { t: 'Vous levez votre arme vers la cible. Pour que le projectile arrive où vous voulez, plusieurs éléments doivent se trouver sur la même ligne. Lesquels ?',
+      svg: titre('La situation') + PAS() + TIR(130, 300, { arme: true }) + BULLE(330, 130, '?', 'a-in', d(1.8)) },
+    { t: 'Regardez ces deux visées. À gauche, le guidon n’est pas au milieu du cran. À droite, il est centré, mais il dépasse. À vous de réfléchir : si un seul élément sort de la ligne, que devient le tir ?', pense: true,
+      svg: titre('Un seul décalage suffit', 'f-rouge') + VISU(165, 150, .9) + G(165, 216, .9, '<g transform="translate(-10 0)">' + GUID() + '</g>' + CRAN()) + VISU(475, 150, .9) + G(475, 216, .9, '<g transform="translate(0 -16)">' + GUID() + '</g>' + CRAN()) + IN(1.2, '<circle cx="156" cy="225" r="38" class="s-rouge" stroke-width="5"/>') + IN(2.4, '<circle cx="475" cy="215" r="38" class="s-rouge" stroke-width="5"/>') },
+    { t: 'Suivons la ligne, de l’arrière vers l’avant. D’abord votre œil. Puis le cran de mire, à l’arrière de l’arme. Puis le guidon, au bout du canon. Enfin la cible. Quatre éléments, une seule ligne.',
+      svg: titre('Une seule ligne', 'f-vert') + OEIL(60, 159) + G(170, 175, 1.1, PVIS()) + VISU(580, 159, .48) + IN(.8, T(60, 120, 'L’œil', 'an-pt')) + IN(2.4, T(180, 135, 'Cran de mire', 'an-pt')) + IN(4, T(385, 135, 'Guidon', 'an-pt')) + IN(5.6, T(580, 240, 'La cible', 'an-pt')) + IN(6.6, '<path d="M94 162H530" class="s-rouge" stroke-width="3" stroke-dasharray="8 6"/>') },
+    { t: 'Voici ce que vous voyez au pistolet. Le guidon est au milieu du cran, avec autant de lumière à gauche qu’à droite. Son sommet est à la même hauteur que les bords du cran. L’ensemble se place sous le visuel, avec un peu de blanc entre les deux.',
+      svg: titre('Au pistolet : ce que vous voyez', 'f-vert') + VISU(180, 165, .98) + MIRE(180, 231, .98) + IN(1, T(465, 130, 'Même lumière', 'an-pt') + T(465, 156, 'à gauche et à droite', 'an-pt-s')) + IN(3.6, T(465, 205, 'Même hauteur', 'an-pt')) + IN(6, T(465, 255, 'Un peu de blanc', 'an-pt') + T(465, 281, 'sous le visuel', 'an-pt-s')) },
+    { t: 'À la carabine, le principe est le même avec des ronds. À travers l’œilleton, le guidon à trou apparaît centré, et le visuel est centré dans le guidon. Des cercles bien réguliers, les uns dans les autres.',
+      svg: titre('À la carabine : des ronds centrés', 'f-vert') + '<circle cx="200" cy="195" r="112" fill="#2b313a"/><circle cx="200" cy="195" r="92" fill="#f6f1df"/>' + IN(.8, '<circle cx="200" cy="195" r="66" stroke="#2b313a" stroke-width="9"/>') + IN(1.8, '<circle cx="200" cy="195" r="42" stroke="#2b313a" stroke-width="9"/>') + IN(2.8, '<circle cx="200" cy="195" r="22" fill="#1b2430"/>') + IN(.8, T(465, 140, 'L’œilleton', 'an-pt')) + IN(1.8, T(465, 195, 'Le guidon à trou', 'an-pt')) + IN(2.8, T(465, 250, 'Le visuel', 'an-pt')) },
+    { t: 'De l’arrière vers l’avant : l’œil, le cran de mire, le guidon, la cible. Si un seul manque, la visée n’est pas prise.',
+      svg: MEMO('À mémoriser : quatre éléments', [['L’œil', IC.oeil], ['Le cran|de mire', IC.cranm], ['Le guidon', IC.guidon], ['La cible', IC.visu]]) },
+    { t: 'À vous maintenant. À la prochaine visée, nommez les quatre éléments dans l’ordre avant d’appuyer.' + FIN(40), svg: AVOUS(['Œil,', 'cran de mire,', 'guidon,', 'cible'], 40) }
+  ] };
+
+  ANIMS.q19 = { titre: 'Comprendre ce qu’il faut voir net', scenes: [
+    { t: 'Faites l’essai : tendez le bras, levez le pouce, et regardez-le. Le mur derrière devient flou. Regardez le mur : c’est le pouce qui devient flou. L’œil ne voit net qu’à une seule distance à la fois.',
+      svg: FDEF + titre('L’essai du pouce') + FLOU('<rect x="60" y="90" width="210" height="190" class="f-gris"/><path d="M60 140h210M60 190h210M60 240h210M130 90v50M200 140v50M130 190v50M200 240v40" class="s-clair" stroke-width="3"/>') + '<g transform="translate(165 330) rotate(-90) scale(1.5)">' + DOIGT(0, 0, 0) + '</g>' + IN(2.6, '<rect x="370" y="90" width="210" height="190" class="f-gris"/><path d="M370 140h210M370 190h210M370 240h210M440 90v50M510 140v50M440 190v50M510 240v40" class="s-clair" stroke-width="3"/>' + FLOU('<g transform="translate(475 330) rotate(-90) scale(1.5)">' + DOIGT(0, 0, 0) + '</g>')) },
+    { t: 'Au tir, c’est pareil : les organes de visée sont tout près, la cible est loin. Ici, le tireur regarde la cible. Elle est nette, mais son guidon est flou. À vous de réfléchir : que risque-t-il de ne pas remarquer ?', pense: true,
+      svg: FDEF + titre('La tentation : regarder la cible', 'f-rouge') + VISU(320, 163, .98) + FLOU(G(320, 229, .98, '<g transform="translate(-8 0)">' + GUID() + '</g>' + CRAN())) + IN(2.4, '<circle cx="312" cy="246" r="42" class="s-rouge" stroke-width="5"/>') },
+    { t: 'Son guidon n’est plus au milieu du cran, et il ne le voit pas. Or un tout petit décalage ici donne un grand écart en cible. C’est donc là que l’œil est le plus utile.',
+      svg: FDEF + titre('Petit décalage, grand écart', 'f-rouge') + G(165, 160, 1.3, '<g transform="translate(-8 0)">' + GUID() + '</g>' + CRAN()) + T(165, 290, 'Un petit décalage') + IN(1.4, FLECHE(310, 190, 50, 's-rouge')) + IN(2, VISU(490, 175, .95, IMP([[-78, 10]])) + T(490, 318, 'Un grand écart', 'an-rouge')) },
+    { t: 'Le bon réflexe : regarder net le guidon dans le cran de mire. Le visuel paraît alors un peu flou. C’est normal, et cela suffit pour se placer dessous.',
+      svg: FDEF + titre('Le bon réflexe : le guidon net', 'f-vert') + FLOU(VISU(230, 163, .98)) + MIRE(230, 229, .98) + IN(1.2, FLECHE(420, 262, -85) + T(505, 271, 'Net', 'an-mot')) + IN(3, FLECHE(420, 140, -85, 's-gris') + T(520, 147, 'Un peu flou')) },
+    { t: 'Pendant la visée, le regard est souvent attiré par la cible. Ce n’est pas grave : dès que vous le remarquez, ramenez-le sur le guidon, et gardez-le là jusqu’après le départ du coup.',
+      svg: FDEF + titre('Le regard revient au guidon', 'f-vert') + FLOU(VISU(480, 175, .8)) + MIRE(230, 170, .95) + MV(-250, 0, 1, 1.6, OEIL(480, 95)) + IN(2.8, '<path d="M230 118v38" class="s-acc" stroke-width="5" stroke-dasharray="7 6"/>' + T(230, 285, 'Je reviens ici', 'an-pt')) },
+    { t: 'À retenir. Un : je regarde net le guidon dans le cran de mire. Deux : j’accepte un visuel un peu flou. Trois : si mon regard s’échappe, je le ramène.',
+      svg: FDEF + MEMO('À mémoriser', [['Guidon|net', IC.mire], ['Visuel|un peu flou', IC.flou], ['Mon regard|revient', IC.oeil]]) },
+    { t: 'À vous maintenant. Juste après chaque départ, demandez-vous : qu’est-ce que je voyais net ?' + FIN(41), svg: AVOUS(['Le guidon', 'net,', 'la cible', 'un peu floue'], 41) }
+  ] };
+
+  ANIMS.q20 = { titre: 'Comprendre le réglage de la hausse', scenes: [
+    { t: 'Vos impacts sont bien groupés, mais tous à gauche. Votre geste est régulier : c’est le réglage de l’arme qu’il faut corriger. Pour cela, on déplace la hausse, à l’arrière de l’arme.',
+      svg: titre('La situation') + VISU(170, 175, 1.05, IMP([[-66, -8], [-54, 10], [-72, 14], [-58, -22]])) + G(350, 150, 1.2, PVIS()) + IN(1.6, '<circle cx="369" cy="142" r="24" class="s-acc" stroke-width="5"/>' + T(400, 105, 'La hausse', 'an-pt')) },
+    { t: 'Vous voulez envoyer vos impacts plus à droite. La molette tourne dans les deux sens. À vous de réfléchir : dans quel sens la hausse doit-elle aller, et pourquoi ?', pense: true,
+      svg: titre('Dans quel sens ?') + G(320, 150, 1.4, CRAN()) + IN(.8, FLECHE(160, 185, -90)) + IN(.8, FLECHE(480, 185, 90)) + IN(1.6, BULLE(110, 125, '?') + BULLE(530, 125, '?')) },
+    { t: 'Regardons d’en haut. On déplace la hausse vers la droite. Pour remettre le guidon au milieu du cran, le tireur tourne un peu l’arme. Résultat : le canon regarde plus à droite.',
+      svg: titre('Vu d’en haut : l’arme pivote') + '<path d="M60 215H560" class="s-gris" stroke-width="3" stroke-dasharray="10 8"/>' + T(110, 170, 'Hausse', 'an-pt') + T(400, 170, 'Guidon', 'an-pt') + '<g class="a-tour" style="--r:7deg;animation-delay:2.6s;transform-origin:110px 215px"><rect x="80" y="196" width="340" height="38" rx="8" class="f-metal"/><rect x="396" y="211" width="20" height="8" class="f-orange"/>' + MV(0, 13, .8, 1, '<path d="M100 192h16v16h-9v14h9v16h-16Z" class="f-acc"/>') + '</g>' + IN(3.8, T(520, 330, 'Plus à droite', 'an-pt') + '<path d="M520 232v66m-11 -13l11 13l11 -13" class="s-acc" stroke-width="6"/>') },
+    { t: 'La règle est donc simple : les impacts suivent la hausse. On la déplace du côté où l’on veut envoyer ses impacts. C’est vrai aussi en hauteur : hausse vers le haut, impacts plus hauts.',
+      svg: titre('La règle : le même sens', 'f-vert') + MV(36, 0, .6, 1.2, G(150, 160, 1, CRAN())) + IN(.4, FLECHE(110, 275, 100) + T(165, 315, 'La hausse')) + VISU(470, 170, 1, MV(62, 0, 2.2, 1.4, IMP([[-66, -8], [-54, 10], [-72, 14], [-58, -22]]))) + IN(2.2, FLECHE(420, 303, 100) + T(470, 340, 'Les impacts')) },
+    { t: 'La bonne méthode : tirer quelques coups, repérer le milieu du groupement, puis tourner la molette du nombre de clics nécessaire. Comptez souvent quatre ou cinq clics pour une zone, selon le constructeur. Puis retirez quelques coups pour vérifier.',
+      svg: titre('La méthode, pas à pas', 'f-vert') + VISU(110, 170, .85, IMP([[-66, -8], [-54, 10], [-72, 14], [-58, -22]]) + IN(1.4, '<circle cx="-62" cy="-2" r="26" stroke="#c4302b" stroke-width="4"/>')) + T(110, 290, 'Je groupe') + IN(3, FLECHE(205, 170, 35) + '<circle cx="320" cy="170" r="52" class="f-metal s-trait" stroke-width="4"/><path d="M320 126v14M351 139l-10 10M364 170h-14M289 139l10 10M276 170h14" class="s-clair" stroke-width="4"/><path d="M296 200a36 36 0 1 1 46 0" class="s-acc" stroke-width="5"/>' + T(320, 290, 'Clic, clic…')) + IN(5.4, FLECHE(395, 170, 35) + VISU(535, 170, .85, IMP([[-8, -8], [6, 10], [-12, 12], [4, -20]])) + T(535, 290, 'Je vérifie')) },
+    { t: 'À retenir. Un : je fais un groupement. Deux : je repère son milieu. Trois : je déplace la hausse du côté où je veux envoyer mes impacts.',
+      svg: MEMO('À mémoriser : régler la hausse', [['Je|groupe', IC.group], ['Je repère|le milieu', IC.oeil], ['Même sens|que l’impact', IC.sens]]) },
+    { t: 'À vous maintenant. Avant de toucher à la molette, dites à voix haute où vous voulez envoyer vos impacts : la hausse ira du même côté.' + FIN(42), svg: AVOUS(['Les impacts', 'suivent', 'la hausse'], 42) }
+  ] };
+
   /* ---------- styles ---------- */
   var css =
     '.anv{margin-top:.7rem;border:1px solid var(--line,#d0d4da);border-radius:12px;background:var(--card,#fff);padding:.6rem;max-width:720px}' +
@@ -441,11 +541,12 @@
     '.sc.on .a-in{opacity:0;animation:an-in .6s forwards}@keyframes an-in{to{opacity:1}}' +
     '.sc.on .a-mv{animation-name:an-mv;animation-timing-function:ease-in-out;animation-fill-mode:both}@keyframes an-mv{to{transform:translate(var(--dx),var(--dy))}}' +
     '.sc.on .a-out2{animation-name:an-mv-out}@keyframes an-mv-out{to{transform:translate(var(--dx),var(--dy));opacity:0}}' +
+    '.sc.on .a-tour{animation:an-tourne 1.2s ease-in-out both}@keyframes an-tourne{to{transform:rotate(var(--r))}}' +
     '@keyframes an-pose{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}' +
     '.sc.on .a-sh{animation:an-sh .25s 6 ease-in-out}@keyframes an-sh{0%,100%{transform:none}25%{transform:translate(-3px,-4px)}75%{transform:translate(3px,2px)}}' +
     '.sc.on .a-pu{animation:an-pu .9s infinite alternate}@keyframes an-pu{to{opacity:.35}}' +
     '.sc.on .a-tg{animation:an-tg 1.2s ease-in-out 2 alternate}@keyframes an-tg{to{transform:rotate(var(--r))}}' +
-    '@media (prefers-reduced-motion:reduce){.anv .sc.on *{animation:none!important}.anv .sc.on .a-in{opacity:1}.anv .sc.on .a-mv{transform:translate(var(--dx),var(--dy))}.anv .sc.on .a-out2{opacity:0}.anv-pense i b{animation:none}}' +
+    '@media (prefers-reduced-motion:reduce){.anv .sc.on *{animation:none!important}.anv .sc.on .a-in{opacity:1}.anv .sc.on .a-mv{transform:translate(var(--dx),var(--dy))}.anv .sc.on .a-out2{opacity:0}.anv .sc.on .a-tour{transform:rotate(var(--r))}.anv-pense i b{animation:none}}' +
     '@media print{.anv,.rv-anim{display:none!important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 

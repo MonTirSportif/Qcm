@@ -1,6 +1,6 @@
 /* MonTirSportif – site QCM : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-qcm-2026-12-24-animations-securite-visuels-picto8';
+var VERSION = 'mts-qcm-2026-12-24-animations-technique';
 var PRECACHE = [
   "./",
   "index.html",
@@ -26,7 +26,7 @@ var PRECACHE = [
   "img/favicon-qcm.png",
   "js/listen.js",
   "js/revision.js?v=1",
-  "js/anim-revision.js?v=4",
+  "js/anim-revision.js?v=5",
   "js/qcm.js?v=6",
   "js/nav.js?v=20261224mlaic",
   "js/search.js?v=20261214qcm",
