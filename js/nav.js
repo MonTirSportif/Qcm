@@ -23,6 +23,7 @@
     'index.html': ['Accueil', null],
     'qcm-fftir.html': ['QCM FFTir', 'index.html'],
     'qcm-fftir-papier.html': ['Version papier', 'qcm-fftir.html'],
+    'quiz-disciplines.html': ['Quiz par discipline', 'index.html'],
     'encadrants.html': ['Encadrants', 'index.html'],
     'statistiques.html': ['Statistiques du QCM', 'a-propos.html'],
     'a-propos.html': ['À propos', 'index.html'],
