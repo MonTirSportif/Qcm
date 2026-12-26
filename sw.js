@@ -1,6 +1,6 @@
 /* MonTirSportif – site QCM : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-qcm-2026-12-26-disciplines';
+var VERSION = 'mts-qcm-2026-12-26-disciplines-video20';
 var PRECACHE = [
   "./",
   "index.html",
